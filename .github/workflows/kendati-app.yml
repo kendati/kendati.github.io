@@ -4,7 +4,7 @@ name: Aplikasi KENDATI (Android & iOS)
 # tampil di aplikasi TANPA build ulang. Workflow ini hanya jalan bila
 # kode aplikasi (KENDATI APPS/kode-aplikasi) atau logo (assets/icon-menu.png) berubah,
 # atau dijalankan manual dari tab Actions.
-# Hasil: Release "aplikasi" -> dipakai halaman https://ppbltahun2025.github.io/KENDATI%20APPS/unduh.html
+# Hasil: Release "aplikasi" -> dipakai halaman https://kendati.github.io/KENDATI%20APPS/unduh.html
 on:
   push:
     branches: [main]
@@ -106,7 +106,7 @@ jobs:
           make_latest: true
           body: |
             Versi ${{ env.VERSION_NAME }} (build ${{ github.run_number }})
-            Pasang dari https://ppbltahun2025.github.io/KENDATI%20APPS/unduh.html
+            Pasang dari https://kendati.github.io/KENDATI%20APPS/unduh.html
             Isi aplikasi selalu mengikuti situs live, jadi tidak perlu update untuk perubahan script.
           files: |
             KENDATI.apk
@@ -172,7 +172,7 @@ jobs:
           make_latest: true
           body: |
             Versi ${{ env.VERSION_NAME }} (build ${{ github.run_number }})
-            Pasang dari https://ppbltahun2025.github.io/KENDATI%20APPS/unduh.html
+            Pasang dari https://kendati.github.io/KENDATI%20APPS/unduh.html
             Isi aplikasi selalu mengikuti situs live, jadi tidak perlu update untuk perubahan script.
           files: |
             KENDATI-unsigned.ipa

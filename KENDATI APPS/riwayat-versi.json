@@ -2,6 +2,18 @@
   "_catatan": "Riwayat versi aplikasi KENDATI. Tambahkan entri baru PALING ATAS setiap ada perubahan aplikasi. platform: android / ios. Versi dimulai ulang dari 1.0.0 (build 15).",
   "versi": [
     {
+      "versi": "1.0.1",
+      "tanggal": "2026-12-22",
+      "platform": [
+        "android",
+        "ios"
+      ],
+      "catatan": [
+        "Alamat baru KENDATI: kendati.github.io (pengganti ppbltahun2025.github.io)",
+        "Wajib dipasang: versi lama tidak bisa membuka alamat baru"
+      ]
+    },
+    {
       "versi": "1.0.0",
       "tanggal": "2026-11-25",
       "platform": [

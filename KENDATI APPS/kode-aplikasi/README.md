@@ -1,6 +1,6 @@
 # KENDATI — Aplikasi Android & iOS
 
-Aplikasi ini membuka **https://ppbltahun2025.github.io/** secara langsung.
+Aplikasi ini membuka **https://kendati.github.io/** secara langsung.
 Semua fitur KENDATI (SIMBG, PPBL, Dan Lain Lain, statistik pengunjung, musik,
 slideshow, Heisenberg, Penerangan Sementara, 360 Tour, Scrape GAS, Agen Hataf, dst.)
 tetap sama persis, karena yang tampil adalah situs aslinya.
@@ -8,7 +8,7 @@ tetap sama persis, karena yang tampil adalah situs aslinya.
 ## Fitur
 | | |
 |---|---|
-| **Otomatis update** | Setiap kali kamu mengubah file di repo `ppbltahun2025.github.io`, aplikasi langsung memakai versi baru. Tidak perlu build atau install ulang. GitHub Pages bisa menyimpan cache maksimal ±10 menit; tombol **Muat ulang** memaksa ambil versi terbaru. |
+| **Otomatis update** | Setiap kali kamu mengubah file di repo `kendati.github.io`, aplikasi langsung memakai versi baru. Tidak perlu build atau install ulang. GitHub Pages bisa menyimpan cache maksimal ±10 menit; tombol **Muat ulang** memaksa ambil versi terbaru. |
 | **Layar penuh, tanpa bar** | Status bar, navigation bar, dan address bar disembunyikan. Di Android, geser dari tepi layar untuk memunculkannya sebentar. |
 | **Mode Mobile / Mode Web** | Seperti "Situs desktop" di Chrome. Pilihan tersimpan, tetap berlaku untuk semua halaman, termasuk Apps Script. |
 | **Tombol menu mengambang** | Bulatan kecil transparan yang bisa digeser ke tepi kiri/kanan. Isinya: Mobile/Web, Kembali, Beranda, Muat ulang, Buka di browser. |
@@ -17,12 +17,12 @@ tetap sama persis, karena yang tampil adalah situs aslinya.
 | **Offline** | Kalau internet mati, muncul halaman "Tidak ada koneksi" dengan tombol Coba lagi. |
 | **Tombol Back / swipe** | Android: tombol Back = halaman sebelumnya. iOS: geser dari tepi kiri. |
 
-## Letak di repo `ppbltahun2025.github.io`
+## Letak di repo `kendati.github.io`
 - Semua file aplikasi ada di folder `KENDATI APPS/`: `kode-aplikasi/` (kode Android & iOS), `unduh.html` (halaman pasang), `manifest.webmanifest` dan `icons/`.
 - `.github/workflows/kendati-app.yml` (wajib di root repo) membangun APK & IPA otomatis setiap kali folder ini
   atau `assets/icon-menu.png` berubah. Bisa juga dijalankan manual dari tab **Actions** → **Run workflow**.
 - Hasil build diterbitkan ke Release **aplikasi**. Halaman pemasangannya:
-  **https://ppbltahun2025.github.io/KENDATI%20APPS/unduh.html**
+  **https://kendati.github.io/KENDATI%20APPS/unduh.html**
   (juga ada di menu *Dan Lain Lain → PASANG APLIKASI KENDATI*).
 - APK selalu ditandatangani dengan kunci yang sama (`android/app/kendati-debug.keystore`),
   jadi versi baru bisa dipasang di atas versi lama tanpa uninstall.

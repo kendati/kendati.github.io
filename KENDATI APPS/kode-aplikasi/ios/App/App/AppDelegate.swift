@@ -167,9 +167,9 @@ class MainViewController: CAPBridgeViewController, WKScriptMessageHandler, ASWeb
     private var lastUpdateCheck = Date.distantPast
     private var updateScriptAdded = false
     // kode-ios.txt = nomor build (selalu naik); nama-ios.txt = nama versi (mis. 1.0.0)
-    private let versionURL = URL(string: "https://github.com/ppbltahun2025/ppbltahun2025.github.io/releases/download/aplikasi/kode-ios.txt")!
-    private let nameURL = URL(string: "https://github.com/ppbltahun2025/ppbltahun2025.github.io/releases/download/aplikasi/nama-ios.txt")!
-    private let historyURL = URL(string: "https://ppbltahun2025.github.io/KENDATI%20APPS/riwayat-versi.json")!
+    private let versionURL = URL(string: "https://github.com/kendati/kendati.github.io/releases/download/aplikasi/kode-ios.txt")!
+    private let nameURL = URL(string: "https://github.com/kendati/kendati.github.io/releases/download/aplikasi/nama-ios.txt")!
+    private let historyURL = URL(string: "https://kendati.github.io/KENDATI%20APPS/riwayat-versi.json")!
 
     private func isNewer(_ a: String, than b: String) -> Bool {
         let x = a.split(separator: ".").map { Int($0) ?? 0 }, y = b.split(separator: ".").map { Int($0) ?? 0 }

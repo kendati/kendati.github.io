@@ -1,7 +1,7 @@
 /*
  * KENDATI App Overlay
  * Disuntikkan oleh aplikasi (Android & iOS) ke SETIAP halaman yang dibuka,
- * jadi tidak perlu mengubah kode situs ppbltahun2025.github.io sama sekali.
+ * jadi tidak perlu mengubah kode situs kendati.github.io sama sekali.
  *
  *  - Tombol bulat kecil (bisa digeser) -> panel: Mode Mobile / Mode Web,
  *    Kembali, Beranda, Muat ulang.
@@ -235,7 +235,7 @@
     return t.length > 120 ? t.slice(0, 117) + "…" : t;
   }
   bind("click", function (e) {
-    if (window.top === window && location.hostname === "ppbltahun2025.github.io") return;
+    if (window.top === window && location.hostname === "kendati.github.io") return;
     var el = e.target && e.target.closest && e.target.closest('a[href],button,[role="button"],input[type="submit"],input[type="button"],summary,select,[onclick]');
     if (!el || el.id === "kendati-app-overlay") return;
     var href = el.getAttribute("href");
@@ -249,7 +249,7 @@
   if (window.__kendatiOverlay) return;          // jangan dobel
   window.__kendatiOverlay = true;
 
-  var HOME = "https://ppbltahun2025.github.io/";
+  var HOME = "https://kendati.github.io/";
   // Supabase yang sama dengan penghitung pengunjung KENDATI (kunci publik)
   var SB_URL = "https://kvcnbyasnvpmnrbvkjjg.supabase.co";
   var SB_KEY = "sb_publishable_J9EFLRjCWE9gaLgsQLKeLQ_x-Wwu3wF";
@@ -272,7 +272,7 @@
     } catch (e) {}
   };
   // halaman di luar portal (Drive, Docs, Apps Script lain, dll.) dicatat saat dibuka
-  if (location.hostname !== "ppbltahun2025.github.io") {
+  if (location.hostname !== "kendati.github.io") {
     var logOpen = function () { window.__kendatiAppLog("buka halaman", document.title || location.hostname, location.href); };
     if (document.readyState === "complete") setTimeout(logOpen, 300); else window.addEventListener("load", function () { setTimeout(logOpen, 300); });
   }
@@ -769,8 +769,8 @@
     });
 
     // ----- wajib update: layar dikunci bila ada versi baru -----
-    var UNDUH = "https://ppbltahun2025.github.io/KENDATI%20APPS/unduh.html";
-    var APK = "https://github.com/ppbltahun2025/ppbltahun2025.github.io/releases/download/aplikasi/KENDATI.apk";
+    var UNDUH = "https://kendati.github.io/KENDATI%20APPS/unduh.html";
+    var APK = "https://github.com/kendati/kendati.github.io/releases/download/aplikasi/KENDATI.apk";
     var upd = $(".upd");
     function showUpdate(info) {
       if (!info || !info.latest) return;

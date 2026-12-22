@@ -6,11 +6,11 @@
   "appendUserAgent": "KendatiApp",
   "zoomEnabled": true,
   "server": {
-    "url": "https://ppbltahun2025.github.io/",
+    "url": "https://kendati.github.io/",
     "errorPath": "offline.html",
     "cleartext": false,
     "allowNavigation": [
-      "ppbltahun2025.github.io",
+      "kendati.github.io",
       "*.github.io",
       "script.google.com",
       "*.googleusercontent.com",

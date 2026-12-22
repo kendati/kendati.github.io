@@ -31,8 +31,8 @@
   var IN_APP = /KendatiApp/.test(navigator.userAgent || "");
   // aplikasi lama (sebelum 1.0.13) belum punya jembatan login
   var OLD_APP = IN_APP && !IS_ANDROID && !IS_IOS;
-  var APK_URL = "https://github.com/ppbltahun2025/ppbltahun2025.github.io/releases/download/aplikasi/KENDATI.apk";
-  var UNDUH_URL = "https://ppbltahun2025.github.io/KENDATI%20APPS/unduh.html";
+  var APK_URL = "https://github.com/kendati/kendati.github.io/releases/download/aplikasi/KENDATI.apk";
+  var UNDUH_URL = "https://kendati.github.io/KENDATI%20APPS/unduh.html";
 
   // ---------- perbarui aplikasi langsung dari dalam app ----------
   function updateApp() {
@@ -247,7 +247,7 @@
     var aksi;
     if (full && (el.hasAttribute("download") || FILE_RE.test(full))) aksi = "unduh";
     else if (!full && /\b(unduh|download|ekspor|export|simpan file)\b/i.test(label)) aksi = "unduh";
-    else if (full) aksi = /^https?:\/\/ppbltahun2025\.github\.io(\/|$)/i.test(full) ? "buka fitur" : "buka tautan luar";
+    else if (full) aksi = /^https?:\/\/kendati\.github\.io(\/|$)/i.test(full) ? "buka fitur" : "buka tautan luar";
     else aksi = "klik";
     if (aksi === "unduh") {   // unduhan aplikasi KENDATI: sertakan versinya
       var lv = window.__kendatiLatestVer || {};

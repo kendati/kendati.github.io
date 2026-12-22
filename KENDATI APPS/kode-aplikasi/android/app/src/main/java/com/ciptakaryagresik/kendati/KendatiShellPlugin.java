@@ -110,9 +110,9 @@ public class KendatiShellPlugin extends Plugin {
     // ---------------- Wajib update bila ada versi baru ----------------
     // file kecil berisi nomor versi APK terbaru, diterbitkan bersama KENDATI.apk
     // kode-android.txt = nomor build (selalu naik); nama-android.txt = nama versi (mis. 1.0.0)
-    private static final String VERSION_URL = "https://github.com/ppbltahun2025/ppbltahun2025.github.io/releases/download/aplikasi/kode-android.txt";
-    private static final String NAME_URL = "https://github.com/ppbltahun2025/ppbltahun2025.github.io/releases/download/aplikasi/nama-android.txt";
-    private static final String HISTORY_URL = "https://ppbltahun2025.github.io/KENDATI%20APPS/riwayat-versi.json";
+    private static final String VERSION_URL = "https://github.com/kendati/kendati.github.io/releases/download/aplikasi/kode-android.txt";
+    private static final String NAME_URL = "https://github.com/kendati/kendati.github.io/releases/download/aplikasi/nama-android.txt";
+    private static final String HISTORY_URL = "https://kendati.github.io/KENDATI%20APPS/riwayat-versi.json";
     private volatile String updateJson = "";
     private long lastCheck = 0;
 
