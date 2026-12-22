@@ -307,6 +307,13 @@
     if (session) flushLog();
     if (session && !wasIn && loginPending) { loginPending = false; window.kendatiLog("login", null, "Google"); }
     pushToken(session);
+    if (session) {   // login yang dimulai dari admin JESIKA kembali ke sana
+      try {
+        var j = Number(localStorage.getItem("jesikaLogin") || 0);
+        localStorage.removeItem("jesikaLogin");
+        if (Date.now() - j < 10 * 60 * 1000) { location.replace("/bangunan-gresik/admin/"); return; }
+      } catch (e) {}
+    }
     if (session) { unlock(); showUser(session.user); ready(window.kendatiUser); return; }
     if (!REQUIRED) { ready(null); return; }
     googleOn.then(function (on) {
