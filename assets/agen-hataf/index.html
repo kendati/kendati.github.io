@@ -11,15 +11,18 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&display=swap" rel="stylesheet">
 <!--
-  PANDUAN AGEN HATAF (Agen Pencatatan Non Tender LPSE), tema wasit sepak bola.
+  PANDUAN AGEN HATAF (RUP SiRUP & Pencatatan Non Tender LPSE), tema wasit sepak bola.
   Tata letak dan fitur sama dengan panduan GAS Cerdas (tema mata-mata).
   File sefolder dengan halaman ini:
     hataf.png             maskot Agen Hataf (logo & sudut atas)
     favicon.png, apple-touch-icon.png
     ikon-agen.png         ikon asli ekstensi (dipakai di langkah pin)
-    pasang-1..9.jpeg      foto tahapan pemasangan
-    pakai-1..10.jpeg      foto tahapan pemakaian
-    update.jpeg, kondisi.jpeg, aturan.jpeg, hasil.jpeg
+    isi-zip.jpeg          isi folder hasil ekstrak
+    pasang-3..9.jpeg      foto tahapan pemasangan
+    pakai-3..8.jpeg       foto tahapan Non Tender
+    login-agen, menu-non-tender, rup-1..4 (.webp)  tampilan agen
+    pamflet-rup.webp / .pdf
+    hasil.jpeg
   Suara (nama bisa diubah di bagian SUARA pada script di bawah):
     backsound.mp3       musik latar (diputar berulang)
     sorak.mp3           riuh penonton, makin keras saat bola (kursor) bergerak cepat
@@ -196,6 +199,7 @@
   .catatan.merah{background:#fdecee;border-left-color:var(--oranye)}
   .catatan strong{display:block;margin-bottom:2px;font-family:var(--papan);font-weight:400;font-size:21px;letter-spacing:.03em}
   .catatan ul{margin:6px 0 0;padding-left:20px}
+  .catatan li strong{display:inline;margin:0;font:inherit;font-weight:700;letter-spacing:0}
 
   .daftar-isi{margin:0 0 6px;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:8px}
   .daftar-isi a{
@@ -312,6 +316,14 @@
   details[open] summary{border-bottom:1px solid var(--garis);margin-bottom:10px}
   details p,details ul{margin:0 0 12px}
   details ul{padding-left:20px}
+
+  /* pamflet RUP */
+  .pamflet{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:28px;align-items:center;margin-top:34px}
+  .pamflet figure{margin:0}
+  .pamflet h3{margin:0 0 6px;font-family:var(--papan);font-weight:400;font-size:28px;line-height:1.1;letter-spacing:.02em}
+  .pamflet p{margin:0 0 16px;color:var(--lembut)}
+  .pamflet .tombol{padding:12px 20px}
+  @media (max-width:560px){.pamflet{grid-template-columns:minmax(0,1fr);gap:16px}}
 
   footer{border-top:1px solid var(--garis);padding:22px 0 40px;color:var(--lembut);font-size:14.5px}
 
@@ -539,9 +551,9 @@
     </div>
     <div class="judul">
       <img class="maskot" src="hataf.png" alt="" aria-hidden="true">
-      <span class="label-rahasia">LAGA RESMI: LPSE · NON TENDER</span>
+      <span class="label-rahasia">LAGA RESMI: SIRUP &amp; LPSE</span>
       <h1>Pasang &amp; pakai Agen Hataf <img class="ikon-teks" src="ikon-agen.png" alt=""></h1>
-      <p>Ekstensi Chrome Agen Pencatatan Non Tender: membuat paket sesuai RKA SIPD, mencatatnya ke sheet, lalu mengisi realisasi, penyedia, dan bukti di LPSE. Ikuti bolanya dari sepak mula sampai gol.</p>
+      <p>Ekstensi Chrome untuk dua pekerjaan: mengubah RUP Integrasi di SiRUP dan mencatat paket Non Tender di LPSE. Anda melengkapi sheet, agen yang mengetik. Ikuti bolanya dari sepak mula sampai gol.</p>
       <a class="tombol-tonton" href="#siaran" data-putar-video>
         <span class="bulat"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4l14 8-14 8z"/></svg></span>Tonton video tutorial
       </a>
@@ -558,11 +570,11 @@
   <section class="unduh" aria-labelledby="judul-unduh">
     <span class="stempel" aria-hidden="true">RESMI</span>
     <div>
-      <h2 id="judul-unduh">Unduh ekstensi dari Google Drive</h2>
-      <p>Agen Pencatatan Non Tender versi 3.9.2, berupa satu file ZIP. Cukup dipasang sekali. Perbaikan kode berikutnya dikirim otomatis.</p>
+      <h2 id="judul-unduh">Unduh ekstensi</h2>
+      <p>Agen Hataf versi 3.15.1, satu file ZIP kecil. Ekstrak dan pasang sekali saja. Versi ini yang memuat menu RUP.</p>
     </div>
     <div class="aksi">
-      <a class="tombol" href="https://drive.google.com/uc?export=download&amp;id=1LoHCnhGLFHQj4p5m1j41ylPE5GqEqpQZ" rel="noopener">
+      <a class="tombol" href="https://drive.google.com/uc?export=download&amp;id=1tXMmS2MZeGP8nJD2C2P7AhcoblHswxwe" rel="noopener">
         <svg viewBox="0 0 64 64" aria-hidden="true"><use href="#bola"/></svg>Unduh ZIP
       </a>
     </div>
@@ -570,7 +582,7 @@
 
   <section class="siaran" id="siaran" aria-labelledby="judul-siaran">
     <h2 class="bagian" id="judul-siaran">Siaran ulang: tutorial Agen Hataf</h2>
-    <p class="sub">Lebih suka menonton? Agen Hataf memandu pemasangan dan pemakaian dari awal sampai selesai.</p>
+    <p class="sub">Lebih suka menonton? Agen Hataf memandu pemasangan dan pemakaian dari awal sampai selesai. Video ini direkam sebelum ada menu RUP, jadi untuk RUP dan tampilan menu terbaru ikuti langkah tertulis di bawah.</p>
     <div class="layar">
       <video id="video-tutorial" controls playsinline preload="none" poster="tutorial-poster.jpg" hidden>
         <source src="tutorial-agen-hataf.mp4" type="video/mp4">
@@ -593,10 +605,16 @@
     Ekstensi manual hanya bisa dipasang di Chrome versi komputer (Windows, Mac, Linux). Chrome di HP tidak mendukungnya.
   </div>
 
+  <div class="catatan">
+    <strong>Sudah pernah memasang versi lama?</strong>
+    Menu RUP baru muncul setelah Anda memasang versi 3.15.1. Ekstrak ZIP baru menimpa folder lama, lalu klik Reload. Caranya ada di <a href="#timpa">langkah 7</a>.
+  </div>
+
   <ul class="daftar-isi">
     <li><a href="#pasang">1. Pasang ekstensi</a></li>
-    <li><a href="#pakai">2. Login &amp; pakai agen</a></li>
-    <li><a href="#update">Update otomatis</a></li>
+    <li><a href="#pakai">2. Login agen</a></li>
+    <li><a href="#rup">3. RUP di SiRUP</a></li>
+    <li><a href="#nontender">4. Non Tender di LPSE</a></li>
     <li><a href="#aturan">Aturan &amp; kondisi khusus</a></li>
     <li><a href="#masalah">Jika ada masalah</a></li>
   </ul>
@@ -610,20 +628,16 @@
 
       <li class="muncul">
         <h3>Unduh file ZIP</h3>
-        <p>Klik <strong>Unduh ZIP</strong> di atas. Unduhan langsung berjalan otomatis tanpa membuka Google Drive. File <code>AgenPencatatanNonTender-ekstensi-v3.9.2.zip</code> tersimpan di folder <em>Downloads</em>.</p>
-        <figure>
-          <img src="pasang-1.jpeg" alt="File ZIP Agen Pencatatan Non Tender di folder Downloads" loading="lazy" onerror="fotoKosong(this)">
-          <figcaption>File ZIP di folder Downloads.</figcaption>
-        </figure>
+        <p>Klik <strong>Unduh ZIP</strong> di atas. File <code>agen-hataf-v3.15.1.zip</code> tersimpan di folder <em>Downloads</em>.</p>
       </li>
 
       <li class="muncul">
         <h3>Ekstrak ZIP ke folder tetap</h3>
         <p>Klik kanan file ZIP, pilih <strong>Extract All…</strong> lalu <strong>Extract</strong>. Hasilnya adalah sebuah folder.</p>
-        <p><strong>Penting:</strong> taruh folder hasil ekstrak di tempat yang tidak akan dihapus atau dipindah, misalnya <code>Documents\AgenPencatatan</code>. Ekstensi akan berhenti bekerja jika foldernya hilang.</p>
+        <p><strong>Penting:</strong> taruh folder hasil ekstrak di tempat yang tidak akan dihapus atau dipindah, misalnya <code>Documents\AgenHataf</code>. Ekstensi akan berhenti bekerja jika foldernya hilang.</p>
         <figure>
-          <img src="pasang-2.jpeg" alt="Folder hasil ekstrak dengan peringatan jangan dihapus" loading="lazy" onerror="fotoKosong(this)">
-          <figcaption>Folder hasil ekstrak. Jangan dihapus atau dipindah.</figcaption>
+          <img src="isi-zip.jpeg" alt="File ZIP Agen Hataf dan isi foldernya setelah diekstrak" loading="lazy" onerror="fotoKosong(this)">
+          <figcaption>Isi folder hasil ekstrak. Hanya ini yang perlu ada di komputer. Jangan dihapus atau dipindah.</figcaption>
         </figure>
       </li>
 
@@ -658,16 +672,16 @@
 
       <li class="muncul">
         <h3>Ekstensi terpasang</h3>
-        <p>Kartu <strong>Agen Pencatatan Non Tender</strong> versi 3.9.2 muncul di halaman ekstensi dengan saklar menyala.</p>
+        <p>Kartu <strong>Agen Pencatatan Non Tender</strong> versi 3.15.1 muncul di halaman ekstensi dengan saklar menyala.</p>
         <figure>
           <img src="pasang-6.jpeg" alt="Kartu Agen Pencatatan Non Tender terpasang" loading="lazy" onerror="fotoKosong(this)">
-          <figcaption>Terpasang. Nomor versi di kartu menunjukkan versi ZIP yang Anda pasang.</figcaption>
+          <figcaption>Contoh kartu yang terpasang. Pada kartu Anda, nomor versinya harus 3.15.1.</figcaption>
         </figure>
       </li>
 
-      <li class="muncul">
+      <li class="muncul" id="timpa">
         <h3>Sudah punya versi lama? Timpa lalu Reload</h3>
-        <p>Ekstrak ZIP baru <strong>menimpa folder yang sama</strong>, lalu klik ikon <strong>↻ Reload</strong> pada kartu ekstensi.</p>
+        <p>Ekstrak ZIP baru <strong>menimpa folder yang sama</strong>, lalu klik ikon <strong>↻ Reload</strong> pada kartu ekstensi. Jika Chrome meminta izin untuk <code>sirup.inaproc.id</code>, setujui.</p>
         <p><strong>Jangan klik Remove.</strong> Jika ekstensi dihapus, login PPTK dan pengaturan ikut hilang.</p>
         <figure>
           <img src="pasang-7.jpeg" alt="Reload menjaga login PPTK, Remove menghapusnya" loading="lazy" onerror="fotoKosong(this)">
@@ -686,7 +700,7 @@
 
       <li class="muncul">
         <h3>Matikan skrip Tampermonkey versi lama</h3>
-        <p>Jika sebelumnya memakai skrip agen lewat Tampermonkey, nonaktifkan skrip itu. Jika tidak, panel agen akan muncul dobel di LPSE.</p>
+        <p>Jika sebelumnya memakai skrip agen lewat Tampermonkey, nonaktifkan skrip itu. Jika tidak, panel agen akan muncul dobel.</p>
         <figure>
           <img src="pasang-9.jpeg" alt="Saklar Tampermonkey dimatikan" loading="lazy" onerror="fotoKosong(this)">
           <figcaption>Tampermonkey mati, panel tidak dobel.</figcaption>
@@ -696,29 +710,124 @@
     </ol>
   </div>
 
-  <h2 class="bagian" id="pakai">Login &amp; jalankan agen</h2>
-  <p class="pengantar">Urutan laganya: login, Upload RKA, Proses Semua RKA, Catat ke Sheet, lengkapi sheet, lalu Isi Realisasi.</p>
+  <h2 class="bagian" id="pakai">Login agen</h2>
+  <p class="pengantar">Satu akun PPTK dipakai untuk menu RUP dan menu Non Tender.</p>
 
   <div class="rute">
     <div class="rute-garis" aria-hidden="true"></div>
     <ol class="langkah">
 
       <li class="muncul">
-        <h3>Klik ikon agen, lalu login LPSE</h3>
-        <p>Klik ikon agen di toolbar. Popup menampilkan urutan kerja dan pintasan halaman. Klik <strong>Buka LPSE dan login</strong>, lalu masuk dengan akun <strong>PPK atau Pejabat Pengadaan</strong> Anda.</p>
-        <p>Setelah login, panel Agen Hataf muncul di kanan bawah halaman LPSE dengan dua tab: <strong>① Buat &amp; Catat Paket</strong> dan <strong>② Isi Realisasi</strong>.</p>
+        <h3>Login ke situs yang akan dikerjakan</h3>
+        <ul>
+          <li><strong>Untuk RUP:</strong> login di <code>sirup.inaproc.id</code> dengan akun <strong>PPK</strong>.</li>
+          <li><strong>Untuk Non Tender:</strong> login di <code>spse.inaproc.id/gresikkab</code> dengan akun <strong>PPK atau Pejabat Pengadaan</strong>.</li>
+        </ul>
+        <p>Logo Agen Hataf muncul di kanan bawah halaman.</p>
+      </li>
+
+      <li class="muncul">
+        <h3>Klik logo, masuk dengan akun PPTK</h3>
+        <p>Isi <strong>username</strong> dan <strong>password PPTK</strong> yang diberikan admin, lalu klik <strong>LOGIN</strong>.</p>
         <figure>
-          <img src="pakai-1.jpeg" alt="Popup ekstensi dengan tombol Buka LPSE dan login" loading="lazy" onerror="fotoKosong(this)">
-          <figcaption>Popup agen berisi urutan kerja.</figcaption>
+          <img src="login-agen.webp" alt="Form login Agen Hataf berisi username dan password" loading="lazy" onerror="fotoKosong(this)">
+          <figcaption>Form login muncul setelah logo diklik.</figcaption>
         </figure>
       </li>
 
       <li class="muncul">
-        <h3>Masuk dengan akun PPTK</h3>
-        <p>Di panel, isi <strong>username</strong> dan <strong>password PPTK</strong> yang diberikan admin, lalu klik <strong>Masuk</strong>.</p>
+        <h3>Pilih menu</h3>
+        <p>Klik logo sekali lagi. Ikon paling atas adalah <strong>RUP</strong>, di bawahnya <strong>Pencatatan Non Tender</strong>. Nama menu tampil saat kursor diarahkan ke ikon. Klik ikonnya untuk membuka pilihan isian. Tiap isian terbuka di jendela sendiri.</p>
         <figure>
-          <img src="pakai-2.jpeg" alt="Form Masuk akun PPTK di panel agen" loading="lazy" onerror="fotoKosong(this)">
-          <figcaption>Login PPTK di panel agen.</figcaption>
+          <img src="rup-1.webp" alt="Menu RUP dengan tiga pilihan isian di atas logo Agen Hataf" loading="lazy" onerror="fotoKosong(this)">
+          <figcaption>Menu RUP: Scan, Cocokkan Nama, dan Input.</figcaption>
+        </figure>
+      </li>
+
+    </ol>
+  </div>
+
+  <h2 class="bagian" id="rup">RUP di SiRUP: ubah RUP Integrasi dari sheet</h2>
+  <p class="pengantar">Tiga babak: pindai paketnya, rapikan namanya, lalu isi formulirnya. Agen hanya menyimpan draf.</p>
+
+  <div class="rute">
+    <div class="rute-garis" aria-hidden="true"></div>
+    <ol class="langkah">
+
+      <li class="muncul">
+        <h3>Buka halaman Paket Penyedia</h3>
+        <p>Di SiRUP, buka daftar <strong>Paket Penyedia</strong> dan pilih tahun anggarannya. Tombol agen terkunci sampai halaman ini terbuka. Pilihan sub kegiatan mengikuti tahun yang aktif di SiRUP.</p>
+      </li>
+
+      <li class="muncul">
+        <h3>Scan RUP Integrasi</h3>
+        <p>Pilih sub kegiatan, lalu klik <strong>Scan RUP Integrasi ke sheet</strong>. Agen membuka semua paket berlabel <em>Integrasi</em> satu per satu dan mencatat rinciannya ke tab <strong>04 RUP</strong>.</p>
+        <p>Pemindaian boleh diulang. Isian yang sudah ada di sheet tidak ditimpa. Paket tanpa ikon pensil ditandai <strong>TERISI</strong>.</p>
+        <figure>
+          <img src="rup-2.webp" alt="Jendela Scan RUP Integrasi" loading="lazy" onerror="fotoKosong(this)">
+          <figcaption>Satu tombol untuk mencatat semua paket Integrasi.</figcaption>
+        </figure>
+      </li>
+
+      <li class="muncul">
+        <h3>Cocokkan Nama Paket (RKA)</h3>
+        <p>Paket belanja modal sering masih bernama kode barang, misalnya <em>C.1…</em>. Klik <strong>1 · Pilih PDF RKA &amp; cocokkan</strong>, periksa daftar nama barunya, lalu klik <strong>2 · Ganti nama di sheet 04 RUP</strong>.</p>
+        <p>PDF RKA hanya dibaca untuk mencocokkan nama. Tidak ada dua paket yang diberi nama sama.</p>
+        <figure>
+          <img src="rup-3.webp" alt="Jendela Cocokkan Nama Paket berisi daftar nama baru" loading="lazy" onerror="fotoKosong(this)">
+          <figcaption>Periksa daftarnya dulu, baru ganti namanya.</figcaption>
+        </figure>
+      </li>
+
+      <li class="muncul">
+        <h3>Lengkapi tab 04 RUP, tandai SIAP</h3>
+        <p>Isi kolom yang masih kosong, seperti lokasi, sumber dana, metode pemilihan, serta jadwal bulan dan tahun. Jika sudah lengkap, ubah <strong>STATUS ISIAN</strong> menjadi <strong>SIAP</strong>.</p>
+        <p>Jika <strong>PRA DIPA/DPA</strong> diisi YA, kolom <strong>NO. KUAPPAS</strong> wajib diisi. Tanpa nomor itu, barisnya dilewati.</p>
+      </li>
+
+      <li class="muncul">
+        <h3>Input RUP Paket Penyedia</h3>
+        <ul>
+          <li><strong>1 · Periksa isi sheet:</strong> agen menunjukkan baris yang siap dan yang belum lengkap.</li>
+          <li><strong>2 · Uji 1 paket:</strong> formulir diisi tetapi tidak disimpan, supaya Anda bisa memeriksanya.</li>
+          <li><strong>3 · Isi &amp; simpan draf semua baris SIAP:</strong> agen mengerjakan sisanya paket demi paket.</li>
+        </ul>
+        <figure>
+          <img src="rup-4.webp" alt="Jendela Input RUP Paket Penyedia dengan tiga tombol" loading="lazy" onerror="fotoKosong(this)">
+          <figcaption>Periksa, uji satu paket, lalu isi semuanya.</figcaption>
+        </figure>
+      </li>
+
+      <li class="muncul">
+        <h3>Periksa draf, lalu umumkan sendiri</h3>
+        <p>Agen tidak pernah menekan Finalisasi, Umumkan, atau Hapus Draft. Periksa drafnya di SiRUP, lalu lakukan finalisasi dan pengumuman sendiri.</p>
+      </li>
+
+    </ol>
+  </div>
+
+  <div class="pamflet muncul">
+    <figure><img src="pamflet-rup.webp" width="1240" height="1754" alt="Pamflet Agen Hataf: edit RUP Integrasi dari sheet dalam tiga tahap" loading="lazy" onerror="fotoKosong(this)"></figure>
+    <div>
+      <h3>Pamflet tiga tahap RUP</h3>
+      <p>Ringkasan satu halaman A4 untuk dibagikan atau ditempel di ruang kerja. Klik gambarnya untuk memperbesar.</p>
+      <a class="tombol sekunder" href="pamflet-rup.pdf" download>Unduh pamflet PDF</a>
+    </div>
+  </div>
+
+  <h2 class="bagian" id="nontender">Non Tender di LPSE: buat paket &amp; isi realisasi</h2>
+  <p class="pengantar">Urutannya: Upload RKA, Proses Buat Paket, Catat ke Sheet, lengkapi sheet, lalu Isi Realisasi.</p>
+
+  <div class="rute">
+    <div class="rute-garis" aria-hidden="true"></div>
+    <ol class="langkah">
+
+      <li class="muncul">
+        <h3>Buka Buat Paket Non Tender</h3>
+        <p>Klik logo, pilih <strong>Pencatatan Non Tender</strong>, lalu <strong>Buat Paket Non Tender</strong>.</p>
+        <figure>
+          <img src="menu-non-tender.webp" alt="Menu Pencatatan Non Tender dengan dua pilihan isian" loading="lazy" onerror="fotoKosong(this)">
+          <figcaption>Menu Pencatatan Non Tender.</figcaption>
         </figure>
       </li>
 
@@ -747,12 +856,11 @@
       </li>
 
       <li class="muncul">
-        <h3>Buat paket: Proses Semua RKA</h3>
-        <p>Buka halaman <strong>Rencana Pencatatan</strong>, lalu klik <strong>Proses Semua RKA</strong>. Agen mengatur tahun anggaran dan filter, memindai setiap RUP, mencocokkannya dengan item RKA sub kegiatan Anda, lalu membuat paket yang cocok secara otomatis.</p>
-        <p>Tombol <strong>Cek nilai</strong> membantu menemukan pencatatan yang belum sesuai angka sesudah perubahan, untuk dihapus bila perlu.</p>
+        <h3>Buat paket: Proses Buat Paket</h3>
+        <p>Buka halaman <strong>Rencana Pencatatan</strong>, pilih metode pemilihan, lalu klik <strong>Proses Buat Paket</strong>. Agen mengatur tahun anggaran dan filter, memindai setiap RUP, dan mencocokkannya dengan item RKA sub kegiatan Anda. Paket yang cocok dicentang untuk dibuat.</p>
         <figure>
           <img src="pakai-5.jpeg" alt="Rencana Pencatatan dengan paket yang dicentang otomatis" loading="lazy" onerror="fotoKosong(this)">
-          <figcaption>Paket yang cocok dicentang lalu dibuat otomatis.</figcaption>
+          <figcaption>Paket yang cocok dicentang. Tampilan panel sekarang sedikit berbeda dari foto.</figcaption>
         </figure>
       </li>
 
@@ -785,23 +893,15 @@
       </li>
 
       <li class="muncul">
-        <h3>Tab ②: Muat data, lalu Uji dulu</h3>
-        <p>Di panel, buka tab <strong>② Isi Realisasi</strong>. Klik <strong>Muat Data Sheet</strong> dan, bila perlu, <strong>Cocokkan Kode Paket</strong>.</p>
-        <p>Jalankan <strong>Uji</strong> terlebih dahulu. Agen mengisi formulir tanpa menekan simpan akhir, jadi hasilnya bisa Anda periksa.</p>
-        <figure>
-          <img src="pakai-9.jpeg" alt="Formulir realisasi terisi saat mode Uji" loading="lazy" onerror="fotoKosong(this)">
-          <figcaption>Mode Uji: formulir terisi, belum disimpan.</figcaption>
-        </figure>
+        <h3>Isi Realisasi: muat data dari sheet</h3>
+        <p>Klik logo, pilih <strong>Pencatatan Non Tender</strong>, lalu <strong>Isi Realisasi Non Tender</strong>. Klik <strong>Muat Data Sheet</strong> dan, bila perlu, <strong>Cocokkan Kode Paket</strong>.</p>
+        <p>Tandai baris yang akan diproses sebagai <strong>SIAP</strong>, di sheet atau lewat tombol <strong>Tandai SIAP</strong> di panel.</p>
       </li>
 
       <li class="muncul">
-        <h3>Jalankan &amp; Simpan Semua</h3>
-        <p>Sudah benar? Klik <strong>Jalankan &amp; Simpan Semua</strong>. Agen mengisi realisasi, penyedia, nilai PDN dan UMK, serta mengunggah bukti, paket demi paket.</p>
-        <p>Ada yang gagal? Alasannya tertulis di sheet. Perbaiki, lalu klik <strong>Lanjutkan</strong>.</p>
-        <figure>
-          <img src="pakai-10.jpeg" alt="Realisasi tersimpan otomatis paket demi paket" loading="lazy" onerror="fotoKosong(this)">
-          <figcaption>Realisasi tersimpan otomatis.</figcaption>
-        </figure>
+        <h3>Jalankan Isi Realisasi</h3>
+        <p>Klik <strong>Jalankan Isi Realisasi</strong>. Agen mengisi realisasi, penyedia, dan bukti. Data paket dan <strong>Simpan</strong> akhir tetap Anda kerjakan sendiri setelah memeriksa hasilnya.</p>
+        <p>Ada yang gagal? Agen berhenti dan alasannya tertulis di sheet. Perbaiki, lalu klik <strong>Lanjutkan</strong>.</p>
       </li>
 
     </ol>
@@ -827,22 +927,7 @@
       </svg>
       <span class="ledak"></span>
     </div>
-    <div class="sasaran-teks"><span class="teks-awal">Tujuan akhir: semua paket tercatat &amp; realisasi terisi</span><span class="teks-akhir">GOOOL! Paket tercatat, realisasi terisi!</span></div>
-  </div>
-
-  <h2 class="bagian" id="update">Pasang sekali, update otomatis</h2>
-  <p class="pengantar">Mulai versi 3.9.0, ekstensi tidak perlu dipasang ulang setiap ada perbaikan.</p>
-  <div class="kartu-info muncul">
-    <p>Kode agen tersimpan di Google Drive dan dikirim lewat Apps Script loader. Ekstensi mengeceknya otomatis paling lama <strong>lima menit sekali</strong>, dan hanya mengunduh bila kodenya berubah. Kode baru langsung dipakai saat halaman LPSE dimuat ulang.</p>
-    <ul>
-      <li>Judul panel bertanda <strong>☁</strong> berarti kode dari Drive, sedangkan <strong>📦</strong> berarti versi bawaan ZIP.</li>
-      <li>Internet atau Drive bermasalah? Agen tetap jalan dengan salinan terakhir.</li>
-      <li>Mau cek sekarang? Klik ikon agen, lalu <strong>Cek update kode sekarang</strong>.</li>
-    </ul>
-    <figure>
-      <img src="update.jpeg" alt="Alur Google Drive, Apps Script loader, dan ekstensi di komputer" loading="lazy" onerror="fotoKosong(this)">
-      <figcaption>Drive → Apps Script LOADER → ekstensi di komputer.</figcaption>
-    </figure>
+    <div class="sasaran-teks"><span class="teks-awal">Tujuan akhir: RUP terisi, paket tercatat, realisasi lengkap</span><span class="teks-akhir">GOOOL! RUP terisi, paket tercatat, realisasi lengkap!</span></div>
   </div>
 
   <h2 class="bagian" id="aturan">Aturan pertandingan</h2>
@@ -852,45 +937,51 @@
     <strong>Kartu merah: jangan dilanggar</strong>
     <ul>
       <li>Jangan biarkan komputer <strong>sleep</strong> atau <strong>terkunci</strong> selama agen bekerja.</li>
-      <li>Hanya <strong>satu agen</strong> yang boleh berjalan. Selama tab ① bekerja, tab ② dikunci, begitu pula sebaliknya.</li>
+      <li>Hanya <strong>satu agen</strong> yang boleh berjalan. Tunggu satu isian selesai sebelum menjalankan isian lain.</li>
     </ul>
   </div>
   <div class="catatan">
     <strong>Kartu kuning: boleh, tapi perhatikan</strong>
     <ul>
-      <li>Jendela Chrome boleh di-<em>minimize</em>. Agen tetap bekerja, dan setiap RUP dicoba ulang hingga dua kali.</li>
+      <li>Jendela Chrome boleh di-<em>minimize</em>. Agen tetap bekerja.</li>
+      <li>Di SiRUP, agen berhenti sendiri setelah tiga paket gagal berturut-turut. Baca alasannya di kolom <strong>KETERANGAN AGEN</strong>.</li>
       <li>Link Web App terkunci di dalam ekstensi, jadi data hanya dikirim ke alamat resmi.</li>
     </ul>
   </div>
-  <figure class="muncul">
-    <img src="aturan.jpeg" alt="Aturan penting: boleh diminimize, jangan sleep, satu agen saja, link terkunci" loading="lazy" onerror="fotoKosong(this)">
-    <figcaption>Empat aturan penting.</figcaption>
-  </figure>
 
   <h2 class="bagian">Kondisi khusus</h2>
   <div class="kartu-info muncul">
     <ul>
       <li><strong>Paket sudah selesai</strong> di LPSE otomatis dilewati, dan ditandai <strong>SELESAI</strong> di sheet.</li>
-      <li><strong>Paket dibatalkan?</strong> Barisnya ditandai <strong>PAKET BATAL</strong>. Jalankan <strong>Proses Semua RKA</strong> lagi: paket baru dibuatkan dan barisnya diperbarui.</li>
-      <li>Paket tetap diproses selama <strong>minimal satu baris realisasinya siap</strong>. Simpan akhir menunggu tanggal paket selesai diisi.</li>
+      <li><strong>Paket dibatalkan?</strong> Barisnya ditandai <strong>PAKET BATAL</strong>. Jalankan <strong>Proses Buat Paket</strong> lagi: paket baru dibuatkan dan barisnya diperbarui.</li>
+      <li>Paket tetap diproses selama <strong>minimal satu baris realisasinya siap</strong>.</li>
+      <li><strong>Paket RUP dengan lebih dari satu lokasi atau jenis pengadaan</strong> dilewati agen. Isi paket itu langsung di SiRUP.</li>
       <li><strong>Halaman Upload RKA tidak bisa dibuka?</strong> Klik <strong>Buka di jendela Samaran</strong>.</li>
     </ul>
-    <figure>
-      <img src="kondisi.jpeg" alt="Kondisi khusus: paket selesai, dibatalkan, siap, dan jendela samaran" loading="lazy" onerror="fotoKosong(this)">
-      <figcaption>Kondisi khusus yang ditangani agen.</figcaption>
-    </figure>
   </div>
 
   <h2 class="bagian" id="masalah">Jika ada masalah</h2>
   <p class="pengantar">Klik pertanyaan untuk membuka jawabannya.</p>
 
   <details>
-    <summary>Panel agen tidak muncul di LPSE</summary>
+    <summary>Logo agen tidak muncul di LPSE atau SiRUP</summary>
     <ul>
-      <li>Pastikan sudah login di <code>spse.inaproc.id</code> dengan akun PPK atau Pejabat Pengadaan.</li>
-      <li>Muat ulang tab LPSE dengan <kbd>F5</kbd>.</li>
+      <li>Pastikan alamatnya <code>spse.inaproc.id</code> atau <code>sirup.inaproc.id</code> dan Anda sudah login.</li>
+      <li>Muat ulang halamannya dengan <kbd>F5</kbd>.</li>
       <li>Cek di <code>chrome://extensions</code> bahwa saklar Agen Pencatatan Non Tender menyala.</li>
     </ul>
+  </details>
+  <details>
+    <summary>Menu RUP tidak ada</summary>
+    <p>Ekstensi yang terpasang masih versi lama. Pasang versi 3.15.1 dengan menimpa folder lama, klik <strong>↻ Reload</strong>, lalu tekan <kbd>F5</kbd> di SiRUP (<a href="#timpa">langkah 7</a>).</p>
+  </details>
+  <details>
+    <summary>Tombol di jendela RUP tidak bisa diklik</summary>
+    <p>Buka dulu halaman <strong>Paket Penyedia</strong> di SiRUP. Jika sub kegiatan Anda tidak ada di daftar, cek tahun anggaran yang dipilih di SiRUP.</p>
+  </details>
+  <details>
+    <summary>Baris RUP dilewati atau BELUM LENGKAP</summary>
+    <p>Baca kolom <strong>KETERANGAN AGEN</strong> di tab 04 RUP. Lengkapi kolom yang disebut, ubah <strong>STATUS ISIAN</strong> menjadi <strong>SIAP</strong>, lalu klik <strong>1 · Periksa isi sheet</strong> lagi.</p>
   </details>
   <details>
     <summary>Panel agen muncul dobel</summary>
@@ -901,12 +992,12 @@
     <p>Ekstensi dibaca langsung dari folder hasil ekstrak. Kembalikan folder ke tempat semula, atau ulangi <strong>Load unpacked</strong> dari lokasi baru. Lain kali, simpan di folder tetap.</p>
   </details>
   <details>
-    <summary>Ada paket yang gagal diisi</summary>
-    <p>Alasannya tertulis di sheet, dan setiap langkah tercatat di <strong>LOG AGEN</strong>. Perbaiki datanya di sheet, lalu klik <strong>Lanjutkan</strong> di tab ②.</p>
+    <summary>Ada paket Non Tender yang gagal diisi</summary>
+    <p>Alasannya tertulis di sheet, dan setiap langkah tercatat di <strong>LOG AGEN</strong>. Perbaiki datanya di sheet, lalu klik <strong>Lanjutkan</strong> di jendela Isi Realisasi.</p>
   </details>
   <details>
     <summary>Cara memperbarui ke versi baru</summary>
-    <p>Perbaikan kode agen datang otomatis dari Drive (lihat <a href="#update">Update otomatis</a>). Jika ada versi ZIP baru, unduh dari Drive, ekstrak menimpa folder yang sama, lalu klik <strong>↻ Reload</strong> pada kartu ekstensi. Jangan klik Remove.</p>
+    <p>Perbaikan kecil masuk sendiri; cukup tekan <kbd>F5</kbd> di LPSE atau SiRUP. Jika halaman ini menawarkan versi ZIP baru, unduh, ekstrak menimpa folder yang sama, lalu klik <strong>↻ Reload</strong> pada kartu ekstensi. Jangan klik Remove.</p>
   </details>
 
   <figure class="muncul" style="margin-top:34px">
@@ -919,7 +1010,7 @@
 
 <footer>
   <div class="lebar">
-    Panduan Agen Hataf, Agen Pencatatan Non Tender v3.9.2. Contoh data di foto (kode RUP, nama penyedia, nilai) hanya ilustrasi. Jika layar berbeda dari foto, ikuti nama tombolnya, karena tampilan LPSE dan Chrome bisa berubah antar versi.
+    Panduan Agen Hataf v3.15.1. Contoh data di foto (kode RUP, nama penyedia, nilai) hanya ilustrasi. Jika layar berbeda dari foto, ikuti nama tombolnya, karena tampilan LPSE, SiRUP, dan Chrome bisa berubah antar versi.
   </div>
 </footer>
 
