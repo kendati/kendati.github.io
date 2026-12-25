@@ -202,26 +202,20 @@
   .catatan ul{margin:6px 0 0;padding-left:20px}
   .catatan li strong{display:inline;margin:0;font:inherit;font-weight:700;letter-spacing:0}
 
-  .daftar-isi{margin:0 0 6px;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:8px}
-  .daftar-isi a{
-    display:inline-block;padding:6px 14px;border:1px solid var(--garis);border-radius:999px;
-    background:var(--kertas);text-decoration:none;font-size:14.5px;color:var(--tinta)
-  }
-  .daftar-isi a:hover{border-color:var(--biru);color:var(--biru)}
-
   h2.bagian{margin:46px 0 6px;font-size:36px;line-height:1.1;color:var(--navy);font-family:var(--papan);font-weight:400;letter-spacing:.02em}
   .pengantar{margin:0 0 22px;color:var(--lembut)}
 
   /* ===== TAB TUTORIAL ===== */
-  .tab-tutorial{position:sticky;top:10px;z-index:20;display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:46px 0 0;padding:6px;
+  .tab-tutorial{position:sticky;top:10px;z-index:20;display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:34px 0 0;padding:6px;
     border-radius:16px;background:var(--navy);box-shadow:0 10px 24px rgba(17,21,24,.28)}
   .tab-tutorial[hidden]{display:none}
   .tab-tutorial button{min-height:52px;padding:8px 12px;border:0;border-radius:11px;background:transparent;color:#fff;cursor:pointer;
     font-family:var(--papan);font-size:25px;line-height:1.05;letter-spacing:.03em;transition:background .2s,color .2s}
   .tab-tutorial button:hover{background:rgba(255,255,255,.12)}
   .tab-tutorial button[aria-selected="true"]{background:var(--emas);color:#1d1700}
-  .tab-tutorial:not([hidden]) ~ .panel-tutorial h2.bagian{margin-top:28px;scroll-margin-top:96px}
-  @media (max-width:560px){.tab-tutorial button{font-size:20px}}
+  .tab-tutorial:not([hidden]) ~ .panel-tutorial h2.bagian{margin-top:28px}
+  .panel-tutorial [id]{scroll-margin-top:108px}
+  @media (max-width:560px){.tab-tutorial button{font-size:18px;padding:8px 6px}}
 
   /* ===== JALUR BOLA ===== */
   .rute{position:relative;padding-left:58px}
@@ -450,14 +444,20 @@
   .tombol-tonton .bulat svg{width:14px;height:14px;fill:var(--emas);margin-left:2px}
   .siaran{margin:34px 0 8px}
   .siaran .sub{margin:0 0 14px;color:var(--lembut)}
-  .singkat{display:grid;grid-template-columns:repeat(2,minmax(0,320px));justify-content:center;gap:28px;margin-top:30px}
-  .singkat figure{margin:0}
+  .judul-video{margin:0 0 4px;font-family:var(--papan);font-weight:400;font-size:28px;line-height:1.1;letter-spacing:.02em;color:var(--navy)}
+  .panel-tutorial .siaran{margin:0 0 22px}
+  .singkat{margin:0 0 34px}
+  .singkat figure{margin:0;display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:28px;align-items:center}
   .singkat video{display:block;width:100%;height:auto;aspect-ratio:9/16;border-radius:16px;border:3px solid var(--navy);background:#05080a;
     box-shadow:0 18px 40px rgba(17,21,24,.28)}
   .singkat video:focus-visible{outline:4px solid var(--emas);outline-offset:3px}
   .singkat h3{margin:16px 0 4px;font-family:var(--papan);font-weight:400;font-size:28px;line-height:1.1;letter-spacing:.02em}
   .singkat p{margin:0;color:var(--lembut)}
-  @media (max-width:560px){.singkat{grid-template-columns:minmax(0,340px)}}
+  .singkat .syarat{margin-top:14px;padding-top:14px;border-top:1px solid var(--garis)}
+  .lanjut-tab{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:30px 0 0}
+  .lanjut-tab p{margin:0 6px 0 0;color:var(--lembut)}
+  .lanjut-tab .tombol{padding:12px 20px}
+  @media (max-width:560px){.singkat figure{grid-template-columns:minmax(0,1fr);gap:0}}
   .layar{position:relative;border-radius:16px;overflow:hidden;background:#05080a;aspect-ratio:16/9;
     box-shadow:0 18px 40px rgba(17,21,24,.28);border:3px solid var(--navy)}
   .layar [hidden]{display:none !important}
@@ -600,9 +600,20 @@
     </div>
   </section>
 
+  <div class="tutorial"><!-- pembungkus: bilah tab hanya menempel selama tutorial -->
+  <div class="tab-tutorial" id="tab-tutorial" role="tablist" aria-label="Pilih tutorial" hidden>
+    <button type="button" role="tab" id="tab-pasang" aria-controls="panel-pasang" data-tab="pasang">Pasang Ekstensi</button>
+    <button type="button" role="tab" id="tab-rup" aria-controls="panel-rup" data-tab="rup">Isi RUP</button>
+    <button type="button" role="tab" id="tab-nontender" aria-controls="panel-nontender" data-tab="nontender">Pencatatan Non Tender</button>
+  </div>
+
+  <div class="panel-tutorial" id="panel-pasang">
+  <h2 class="bagian" id="pasang">Langkah pemasangan di Chrome</h2>
+  <p class="pengantar">Pemanasan sebelum laga. Cukup sekali per komputer.</p>
+
   <section class="siaran" id="siaran" aria-labelledby="judul-siaran">
-    <h2 class="bagian" id="judul-siaran">Siaran ulang: tutorial Agen Hataf</h2>
-    <p class="sub">Lebih suka menonton? Agen Hataf memandu pemasangan dan pemakaian dari awal sampai selesai. Video ini direkam sebelum ada menu RUP, jadi untuk RUP dan tampilan menu terbaru ikuti langkah tertulis di bawah.</p>
+    <h3 class="judul-video" id="judul-siaran">Siaran ulang: tutorial Agen Hataf</h3>
+    <p class="sub">Lebih suka menonton? Agen Hataf memandu pemasangan dan pemakaian dari awal sampai selesai. Video ini direkam sebelum ada menu RUP, jadi untuk RUP tonton video di tab <a href="#rup">Isi RUP</a>.</p>
     <div class="layar">
       <video id="video-tutorial" controls playsinline preload="none" poster="tutorial-poster.jpg" hidden>
         <source src="tutorial-agen-hataf.mp4" type="video/mp4">
@@ -618,28 +629,6 @@
         <img class="maskot-video" src="hataf.png" alt="">
       </button>
     </div>
-    <div class="singkat">
-      <figure>
-        <video class="video-singkat" controls playsinline preload="none" width="720" height="1280" poster="video-rup.jpg" aria-label="Video singkat RUP di SiRUP">
-          <source src="video-rup.mp4" type="video/mp4">
-          Browser Anda tidak bisa memutar video ini. <a href="video-rup.mp4">Unduh videonya</a>.
-        </video>
-        <figcaption>
-          <h3>RUP di SiRUP, 1 menit</h3>
-          <p>Buka menu RUP, scan paket, cocokkan nama, input rincian, lalu unduh PDF. Langkah tertulisnya di <a href="#rup">bagian RUP</a>.</p>
-        </figcaption>
-      </figure>
-      <figure>
-        <video class="video-singkat" controls playsinline preload="none" width="720" height="1280" poster="video-non-tender.jpg" aria-label="Video singkat Non Tender di LPSE">
-          <source src="video-non-tender.mp4" type="video/mp4">
-          Browser Anda tidak bisa memutar video ini. <a href="video-non-tender.mp4">Unduh videonya</a>.
-        </video>
-        <figcaption>
-          <h3>Non Tender di LPSE, 1 menit</h3>
-          <p>Unggah RKA, buat paket, catat ke sheet, lengkapi data, lalu isi realisasi. Langkah tertulisnya di <a href="#nontender">bagian Non Tender</a>.</p>
-        </figcaption>
-      </figure>
-    </div>
   </section>
 
   <div class="catatan">
@@ -651,18 +640,6 @@
     <strong>Sudah pernah memasang versi lama?</strong>
     Unduh PDF Semua RUP baru bisa dipakai setelah Anda memasang versi 3.16.0. Ekstrak ZIP baru menimpa folder lama, lalu klik Reload. Caranya ada di <a href="#timpa">langkah 7</a>.
   </div>
-
-  <ul class="daftar-isi">
-    <li><a href="#pasang">1. Pasang ekstensi</a></li>
-    <li><a href="#pakai">2. Login agen</a></li>
-    <li><a href="#rup">3a. Input RUP</a></li>
-    <li><a href="#nontender">3b. Pencatatan Non Tender</a></li>
-    <li><a href="#aturan">Aturan &amp; kondisi khusus</a></li>
-    <li><a href="#masalah">Jika ada masalah</a></li>
-  </ul>
-
-  <h2 class="bagian" id="pasang">Langkah pemasangan di Chrome</h2>
-  <p class="pengantar">Pemanasan sebelum laga. Cukup sekali per komputer.</p>
 
   <div class="rute">
     <div class="rute-garis" aria-hidden="true"></div>
@@ -789,15 +766,30 @@
     </ol>
   </div>
 
-  <div class="tutorial"><!-- pembungkus: bilah tab hanya menempel selama tutorial -->
-  <div class="tab-tutorial" id="tab-tutorial" role="tablist" aria-label="Pilih tutorial" hidden>
-    <button type="button" role="tab" id="tab-rup" aria-controls="panel-rup" data-tab="rup">Input RUP</button>
-    <button type="button" role="tab" id="tab-nontender" aria-controls="panel-nontender" data-tab="nontender">Pencatatan Non Tender</button>
+  <div class="lanjut-tab">
+    <p>Sudah login? Lanjut ke pekerjaannya:</p>
+    <a class="tombol sekunder" href="#rup">Isi RUP</a>
+    <a class="tombol sekunder" href="#nontender">Pencatatan Non Tender</a>
+  </div>
   </div>
 
   <div class="panel-tutorial" id="panel-rup">
   <h2 class="bagian" id="rup">RUP di SiRUP: ubah RUP Integrasi dari sheet</h2>
   <p class="pengantar">Tiga babak: pindai paketnya, rapikan namanya, lalu isi formulirnya. Agen hanya menyimpan draf.</p>
+
+  <div class="singkat">
+      <figure>
+        <video class="video-singkat" controls playsinline preload="none" width="720" height="1280" poster="video-rup.jpg" aria-label="Video singkat RUP di SiRUP">
+          <source src="video-rup.mp4" type="video/mp4">
+          Browser Anda tidak bisa memutar video ini. <a href="video-rup.mp4">Unduh videonya</a>.
+        </video>
+        <figcaption>
+          <h3>RUP di SiRUP, 1 menit</h3>
+          <p>Buka menu RUP, scan paket, cocokkan nama, input rincian, lalu unduh PDF.</p>
+          <p class="syarat">Belum memasang ekstensi atau belum login agen? Buka dulu tab <a href="#pasang">Pasang Ekstensi</a>.</p>
+        </figcaption>
+      </figure>
+  </div>
 
   <div class="rute">
     <div class="rute-garis" aria-hidden="true"></div>
@@ -897,6 +889,20 @@
   <div class="panel-tutorial" id="panel-nontender">
   <h2 class="bagian" id="nontender">Non Tender di LPSE: buat paket &amp; isi realisasi</h2>
   <p class="pengantar">Urutannya: Upload RKA, Proses Buat Paket, Catat ke Sheet, lengkapi sheet, lalu Isi Realisasi.</p>
+
+  <div class="singkat">
+      <figure>
+        <video class="video-singkat" controls playsinline preload="none" width="720" height="1280" poster="video-non-tender.jpg" aria-label="Video singkat Non Tender di LPSE">
+          <source src="video-non-tender.mp4" type="video/mp4">
+          Browser Anda tidak bisa memutar video ini. <a href="video-non-tender.mp4">Unduh videonya</a>.
+        </video>
+        <figcaption>
+          <h3>Non Tender di LPSE, 1 menit</h3>
+          <p>Unggah RKA, buat paket, catat ke sheet, lengkapi data, lalu isi realisasi.</p>
+          <p class="syarat">Belum memasang ekstensi atau belum login agen? Buka dulu tab <a href="#pasang">Pasang Ekstensi</a>.</p>
+        </figcaption>
+      </figure>
+  </div>
 
   <div class="rute">
     <div class="rute-garis" aria-hidden="true"></div>
@@ -1708,6 +1714,7 @@
     document.querySelectorAll('[data-putar-video]').forEach(function(a){
       a.addEventListener('click', function(e){
         e.preventDefault();
+        if (window.bukaTabUntuk) window.bukaTabUntuk('siaran');
         document.getElementById('siaran').scrollIntoView({ behavior: 'smooth', block: 'center' });
         putarVideo();
       });
@@ -1721,7 +1728,7 @@
     videoTutor.addEventListener('ended', lanjutMusik);
   }
   // Video singkat: musik latar ikut dijeda, dan hanya satu video yang berputar
-  var semuaVideo = [].slice.call(document.querySelectorAll('#siaran video'));
+  var semuaVideo = [].slice.call(document.querySelectorAll('.panel-tutorial video'));
   semuaVideo.forEach(function(v){
     v.addEventListener('play', function(){
       semuaVideo.forEach(function(w){ if (w !== v) w.pause(); });
@@ -1746,7 +1753,7 @@
     document.removeEventListener('pointerdown', mulaiPertama);
     document.removeEventListener('keydown', mulaiPertama);
     document.removeEventListener('touchend', mulaiPertama);
-    if (!dimatikanUser && !suaraAktif && !tombolSuara.contains(e.target) && !(e.target.closest && e.target.closest('#siaran,[data-putar-video]'))) nyalakanSuara();
+    if (!dimatikanUser && !suaraAktif && !tombolSuara.contains(e.target) && !(e.target.closest && e.target.closest('.siaran,.singkat,[data-putar-video]'))) nyalakanSuara();
   }
   document.addEventListener('pointerdown', mulaiPertama);
   document.addEventListener('keydown', mulaiPertama);
@@ -1892,8 +1899,8 @@
     }
   })();
 
-  // ===== Tab tutorial: Input RUP | Pencatatan Non Tender =====
-  // Tanpa JavaScript kedua tutorial tetap tampil berurutan.
+  // ===== Tab: Pasang Ekstensi | Isi RUP | Pencatatan Non Tender =====
+  // Tanpa JavaScript semua tutorial tetap tampil berurutan.
   (function(){
     var bilah = document.getElementById('tab-tutorial');
     var tab = [].slice.call(bilah.querySelectorAll('[data-tab]'));
@@ -1903,14 +1910,17 @@
         var aktif = t.getAttribute('data-tab') === nama;
         t.setAttribute('aria-selected', aktif ? 'true' : 'false');
         t.tabIndex = aktif ? 0 : -1;
+        if (!aktif) panel(t).querySelectorAll('video').forEach(function(v){ v.pause(); });
         panel(t).hidden = !aktif;
       });
       window.dispatchEvent(new Event('resize')); // hitung ulang jalur bola
     }
-    function dariAlamat(){
-      var n = location.hash.slice(1);
-      return tab.some(function(t){ return t.getAttribute('data-tab') === n; }) ? n : '';
+    // Buka tab yang memuat bagian dengan id ini (mis. #timpa ada di tab Pasang Ekstensi)
+    function bukaUntuk(id){
+      var el = id && document.getElementById(id), p = el && el.closest('.panel-tutorial');
+      if (p) pilih(p.id.replace('panel-', ''));
     }
+    window.bukaTabUntuk = bukaUntuk;
     function klik(t){
       var n = t.getAttribute('data-tab');
       pilih(n);
@@ -1925,18 +1935,17 @@
       t.addEventListener('keydown', function(e){
         if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
         e.preventDefault();
-        var lain = tab[(i + 1) % tab.length]; lain.focus(); klik(lain);
+        var lain = tab[(i + (e.key === 'ArrowRight' ? 1 : tab.length - 1)) % tab.length]; lain.focus(); klik(lain);
       });
     });
-    // Tautan ke #rup / #nontender membuka tab yang sesuai sebelum halaman bergulir
-    document.querySelectorAll('a[href="#rup"],a[href="#nontender"]').forEach(function(a){
-      a.addEventListener('click', function(){ pilih(a.getAttribute('href').slice(1)); });
+    // Tautan ke sebuah bagian membuka tabnya dulu, sebelum halaman bergulir
+    document.querySelectorAll('a[href^="#"]').forEach(function(a){
+      a.addEventListener('click', function(){ bukaUntuk(a.getAttribute('href').slice(1)); });
     });
-    window.addEventListener('hashchange', function(){
-      var n = dariAlamat(); if (n) pilih(n);
-    });
+    window.addEventListener('hashchange', function(){ bukaUntuk(location.hash.slice(1)); });
     bilah.hidden = false;
-    pilih(dariAlamat() || 'rup');
+    pilih('pasang');
+    bukaUntuk(location.hash.slice(1));
   })();
 
   // ===== Tautan ke bagian: foto yang baru dimuat menggeser isi halaman, jadi posisinya dirapatkan lagi =====
