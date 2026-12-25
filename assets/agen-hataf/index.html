@@ -206,7 +206,7 @@
   .pengantar{margin:0 0 22px;color:var(--lembut)}
 
   /* ===== TAB TUTORIAL ===== */
-  .tab-tutorial{position:sticky;top:10px;z-index:20;display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:34px 0 0;padding:6px;
+  .tab-tutorial{position:sticky;top:10px;z-index:20;display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:34px 0 0;padding:6px;
     border-radius:16px;background:var(--navy);box-shadow:0 10px 24px rgba(17,21,24,.28)}
   .tab-tutorial[hidden]{display:none}
   .tab-tutorial button{min-height:52px;padding:8px 12px;border:0;border-radius:11px;background:transparent;color:#fff;cursor:pointer;
@@ -215,7 +215,7 @@
   .tab-tutorial button[aria-selected="true"]{background:var(--emas);color:#1d1700}
   .tab-tutorial:not([hidden]) ~ .panel-tutorial h2.bagian{margin-top:28px}
   .panel-tutorial [id]{scroll-margin-top:108px}
-  @media (max-width:560px){.tab-tutorial button{font-size:18px;padding:8px 6px}}
+  @media (max-width:560px){.tab-tutorial{gap:3px;padding:5px}.tab-tutorial button{font-size:17px;padding:8px 3px}}
 
   /* ===== JALUR BOLA ===== */
   .rute{position:relative;padding-left:58px}
@@ -605,6 +605,7 @@
     <button type="button" role="tab" id="tab-pasang" aria-controls="panel-pasang" data-tab="pasang">Pasang Ekstensi</button>
     <button type="button" role="tab" id="tab-rup" aria-controls="panel-rup" data-tab="rup">Isi RUP</button>
     <button type="button" role="tab" id="tab-nontender" aria-controls="panel-nontender" data-tab="nontender">Pencatatan Non Tender</button>
+    <button type="button" role="tab" id="tab-ketentuan" aria-controls="panel-ketentuan" data-tab="ketentuan">Ketentuan Lain</button>
   </div>
 
   <div class="panel-tutorial" id="panel-pasang">
@@ -775,7 +776,7 @@
 
   <div class="panel-tutorial" id="panel-rup">
   <h2 class="bagian" id="rup">RUP di SiRUP: ubah RUP Integrasi dari sheet</h2>
-  <p class="pengantar">Tiga babak: pindai paketnya, rapikan namanya, lalu isi formulirnya. Agen hanya menyimpan draf.</p>
+  <p class="pengantar">Empat tahap: scan paketnya, cocokkan namanya, input rinciannya, lalu unduh PDF-nya. Agen hanya menyimpan draf.</p>
 
   <div class="singkat">
       <figure>
@@ -877,11 +878,11 @@
   </div>
 
   <div class="pamflet muncul">
-    <figure><img src="pamflet-rup.webp" width="1240" height="1754" alt="Pamflet Agen Hataf: edit RUP Integrasi dari sheet dalam tiga tahap" loading="lazy" onerror="fotoKosong(this)"></figure>
+    <figure><img src="pamflet-rup.webp?v=4" width="1240" height="1754" alt="Pamflet Agen Hataf: isi detail RUP dalam empat tahap, yaitu scan, cocokkan nama, input, dan unduh PDF" loading="lazy" onerror="fotoKosong(this)"></figure>
     <div>
-      <h3>Pamflet tiga tahap RUP</h3>
+      <h3>Pamflet empat tahap RUP</h3>
       <p>Ringkasan satu halaman A4 untuk dibagikan atau ditempel di ruang kerja. Klik gambarnya untuk memperbesar.</p>
-      <a class="tombol sekunder" href="pamflet-rup.pdf" download>Unduh pamflet PDF</a>
+      <a class="tombol sekunder" href="pamflet-rup.pdf?v=4" download>Unduh pamflet PDF</a>
     </div>
   </div>
   </div>
@@ -1017,12 +1018,11 @@
   </div>
   </div>
 
-  </div><!-- /tutorial -->
+  <div class="panel-tutorial" id="panel-ketentuan">
+  <h2 class="bagian" id="ketentuan">Ketentuan lain</h2>
+  <p class="pengantar">Aturan pertandingan, kondisi khusus, dan bantuan jika ada masalah.</p>
 
-  <h2 class="bagian" id="aturan">Aturan pertandingan</h2>
-  <p class="pengantar">Wasit yang baik tahu aturannya. Baca ini sebelum menjalankan agen.</p>
-
-  <div class="catatan merah">
+  <div class="catatan merah" id="aturan">
     <strong>Kartu merah: jangan dilanggar</strong>
     <ul>
       <li>Jangan biarkan komputer <strong>sleep</strong> atau <strong>terkunci</strong> selama agen bekerja.</li>
@@ -1092,6 +1092,8 @@
     <summary>Cara memperbarui ke versi baru</summary>
     <p>Perbaikan kecil masuk sendiri; cukup tekan <kbd>F5</kbd> di LPSE atau SiRUP. Jika halaman ini menawarkan versi ZIP baru, unduh, ekstrak menimpa folder yang sama, lalu klik <strong>↻ Reload</strong> pada kartu ekstensi. Jangan klik Remove.</p>
   </details>
+  </div>
+  </div><!-- /tutorial -->
 
   <figure class="muncul" style="margin-top:34px">
     <img src="hasil.jpeg" alt="Sebelum berhari-hari, sesudah beberapa klik" loading="lazy" onerror="fotoKosong(this)">
@@ -1899,7 +1901,7 @@
     }
   })();
 
-  // ===== Tab: Pasang Ekstensi | Isi RUP | Pencatatan Non Tender =====
+  // ===== Tab: Pasang Ekstensi | Isi RUP | Pencatatan Non Tender | Ketentuan Lain =====
   // Tanpa JavaScript semua tutorial tetap tampil berurutan.
   (function(){
     var bilah = document.getElementById('tab-tutorial');
