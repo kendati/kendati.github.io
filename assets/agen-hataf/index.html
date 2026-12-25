@@ -22,7 +22,7 @@
     pakai-3..8.jpeg       foto tahapan Non Tender
     login-agen, menu-non-tender, rup-1..4 (.webp)  tampilan agen
     pamflet-rup.webp / .pdf
-    video-rup, video-non-tender (.mp4 & .jpg)  video singkat 1 menit
+    video-rka, video-rup, video-rak, video-non-tender (.mp4 & .jpg)  video singkat 1 menit
     hasil.jpeg
   Suara (nama bisa diubah di bagian SUARA pada script di bawah):
     backsound.mp3       musik latar (diputar berulang)
@@ -206,16 +206,17 @@
   .pengantar{margin:0 0 22px;color:var(--lembut)}
 
   /* ===== TAB TUTORIAL ===== */
-  .tab-tutorial{position:sticky;top:10px;z-index:20;display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:34px 0 0;padding:6px;
+  .tab-tutorial{position:sticky;top:10px;z-index:20;display:grid;grid-template-columns:repeat(6,1fr);gap:6px;margin:34px 0 0;padding:6px;
     border-radius:16px;background:var(--navy);box-shadow:0 10px 24px rgba(17,21,24,.28)}
   .tab-tutorial[hidden]{display:none}
-  .tab-tutorial button{min-height:52px;padding:8px 12px;border:0;border-radius:11px;background:transparent;color:#fff;cursor:pointer;
-    font-family:var(--papan);font-size:25px;line-height:1.05;letter-spacing:.03em;transition:background .2s,color .2s}
+  .tab-tutorial button{min-height:52px;padding:8px 6px;border:0;border-radius:11px;background:transparent;color:#fff;cursor:pointer;
+    font-family:var(--papan);font-size:23px;line-height:1.05;letter-spacing:.03em;transition:background .2s,color .2s}
   .tab-tutorial button:hover{background:rgba(255,255,255,.12)}
   .tab-tutorial button[aria-selected="true"]{background:var(--emas);color:#1d1700}
   .tab-tutorial:not([hidden]) ~ .panel-tutorial h2.bagian{margin-top:28px}
   .panel-tutorial [id]{scroll-margin-top:108px}
-  @media (max-width:560px){.tab-tutorial{gap:3px;padding:5px}.tab-tutorial button{font-size:17px;padding:8px 3px}}
+  @media (max-width:560px){.tab-tutorial{grid-template-columns:repeat(3,1fr);gap:3px;padding:5px}.tab-tutorial button{min-height:44px;font-size:17px;padding:5px 3px}.panel-tutorial [id]{scroll-margin-top:126px}}
+  .segera{display:inline-block;padding:2px 10px;border-radius:9px;background:var(--emas);color:#1d1700;font-weight:800;font-size:14px}
 
   /* ===== JALUR BOLA ===== */
   .rute{position:relative;padding-left:58px}
@@ -571,9 +572,9 @@
     </div>
     <div class="judul">
       <img class="maskot" src="hataf.png" alt="" aria-hidden="true">
-      <span class="label-rahasia">LAGA RESMI: SIRUP &amp; LPSE</span>
+      <span class="label-rahasia">LAGA RESMI: SIRUP, SIPD &amp; LPSE</span>
       <h1>Pasang &amp; pakai Agen Hataf <img class="ikon-teks" src="ikon-agen.png" alt=""></h1>
-      <p>Ekstensi Chrome untuk dua pekerjaan: mengubah RUP Integrasi di SiRUP dan mencatat paket Non Tender di LPSE. Anda melengkapi sheet, agen yang mengetik. Ikuti bolanya dari sepak mula sampai gol.</p>
+      <p>Ekstensi Chrome untuk tiga pekerjaan: mengubah RUP Integrasi di SiRUP, mengisi RAK di SIPD, dan mencatat paket Non Tender di LPSE. Anda melengkapi sheet, agen yang mengetik. Ikuti bolanya dari sepak mula sampai gol.</p>
       <a class="tombol-tonton" href="#siaran" data-putar-video>
         <span class="bulat"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4l14 8-14 8z"/></svg></span>Tonton video tutorial
       </a>
@@ -604,7 +605,9 @@
   <div class="tutorial"><!-- pembungkus: bilah tab hanya menempel selama tutorial -->
   <div class="tab-tutorial" id="tab-tutorial" role="tablist" aria-label="Pilih tutorial" hidden>
     <button type="button" role="tab" id="tab-pasang" aria-controls="panel-pasang" data-tab="pasang">Pasang Ekstensi</button>
+    <button type="button" role="tab" id="tab-rka" aria-controls="panel-rka" data-tab="rka">Isi RKA</button>
     <button type="button" role="tab" id="tab-rup" aria-controls="panel-rup" data-tab="rup">Isi RUP</button>
+    <button type="button" role="tab" id="tab-rak" aria-controls="panel-rak" data-tab="rak">Isi RAK</button>
     <button type="button" role="tab" id="tab-nontender" aria-controls="panel-nontender" data-tab="nontender">Pencatatan Non Tender</button>
     <button type="button" role="tab" id="tab-ketentuan" aria-controls="panel-ketentuan" data-tab="ketentuan">Ketentuan Lain</button>
   </div>
@@ -615,7 +618,7 @@
 
   <section class="siaran" id="siaran" aria-labelledby="judul-siaran">
     <h3 class="judul-video" id="judul-siaran">Siaran ulang: tutorial Agen Hataf</h3>
-    <p class="sub">Lebih suka menonton? Agen Hataf memandu pemasangan dan pemakaian dari awal sampai selesai. Video ini direkam sebelum ada menu RUP, jadi untuk RUP tonton video di tab <a href="#rup">Isi RUP</a>.</p>
+    <p class="sub">Lebih suka menonton? Agen Hataf memandu pemasangan dan pemakaian dari awal sampai selesai. Video ini direkam sebelum menu diperbarui. Untuk tiap pekerjaan, tonton video 1 menit di tab <a href="#rka">RKA</a>, <a href="#rup">RUP</a>, <a href="#rak">RAK</a>, atau <a href="#nontender">Non Tender</a>.</p>
     <div class="layar">
       <video id="video-tutorial" controls playsinline preload="none" poster="tutorial-poster.jpg" hidden>
         <source src="tutorial-agen-hataf.mp4" type="video/mp4">
@@ -732,7 +735,7 @@
   </div>
 
   <h2 class="bagian" id="pakai">Login agen</h2>
-  <p class="pengantar">Satu akun PPTK dipakai untuk menu RUP dan menu Non Tender.</p>
+  <p class="pengantar">Satu akun PPTK dipakai untuk semua menu.</p>
 
   <div class="rute">
     <div class="rute-garis" aria-hidden="true"></div>
@@ -742,6 +745,7 @@
         <h3>Login ke situs yang akan dikerjakan</h3>
         <ul>
           <li><strong>Untuk RUP:</strong> login di <code>sirup.inaproc.id</code> dengan akun <strong>PPK</strong>.</li>
+          <li><strong>Untuk RAK:</strong> login di <code>sipd.kemendagri.go.id</code> (Penatausahaan) dengan akun <strong>PPTK</strong>, pada tahun anggaran yang akan diisi.</li>
           <li><strong>Untuk Non Tender:</strong> login di <code>spse.inaproc.id/gresikkab</code> dengan akun <strong>PPK atau Pejabat Pengadaan</strong>.</li>
         </ul>
         <p>Logo Agen Hataf muncul di kanan bawah halaman.</p>
@@ -758,9 +762,17 @@
 
       <li class="muncul">
         <h3>Pilih menu</h3>
-        <p>Klik logo sekali lagi. Urutannya dari atas: <strong>RKA</strong> (segera hadir), <strong>RUP</strong> (logo SiRUP), <strong>RAK</strong> (logo SIPD), lalu <strong>Pencatatan Non Tender</strong> (logo SPSE). Menu RAK berisi <strong>Jadwal Kegiatan</strong> (upload PDF RKA, jadwal terbentuk di tab 02 JADWAL) dan <strong>Input RAK</strong> (mengisi RAK di SIPD Penatausahaan dari tab 03 RAK). Logo bisa diseret ke tempat lain. Nama menu tampil saat kursor diarahkan ke ikon. Klik ikonnya untuk membuka pilihan isian. Tiap isian terbuka di jendela sendiri.</p>
+        <p>Klik logo sekali lagi, lalu klik ikon pekerjaannya. Urutannya dari atas:</p>
+        <ul>
+          <li><strong>RKA</strong> (logo SIPD bertulisan SIPD), segera hadir.</li>
+          <li><strong>RUP</strong> (logo SiRUP).</li>
+          <li><strong>RAK</strong> (logo SIPD).</li>
+          <li><strong>Pencatatan Non Tender</strong> (ikon merah).</li>
+          <li><strong>Keluar</strong> dari akun PPTK.</li>
+        </ul>
+        <p>Nama menu tampil saat kursor diarahkan ke ikon. Tiap isian terbuka di jendela sendiri. Logo dan jendelanya bisa diseret ke tempat lain.</p>
         <figure>
-          <img src="rup-1.webp?v=5" alt="Menu RUP dengan empat pilihan di atas logo Agen Hataf" loading="lazy" onerror="fotoKosong(this)">
+          <img src="rup-1.webp?v=6" alt="Menu RUP dengan empat pilihan di atas logo Agen Hataf" loading="lazy" onerror="fotoKosong(this)">
           <figcaption>Menu RUP: Scan, Cocokkan Nama, Input, dan Unduh PDF.</figcaption>
         </figure>
       </li>
@@ -771,6 +783,64 @@
   <div class="lanjut-tab">
     <p>Sudah login? Lanjut ke pekerjaannya:</p>
     <a class="tombol sekunder" href="#rup">Isi RUP</a>
+    <a class="tombol sekunder" href="#rak">Isi RAK</a>
+    <a class="tombol sekunder" href="#nontender">Pencatatan Non Tender</a>
+  </div>
+  </div>
+
+  <div class="panel-tutorial" id="panel-rka">
+  <h2 class="bagian" id="rka">RKA di SIPD: dari Excel sampai terinput</h2>
+  <p class="pengantar"><span class="segera">Segera hadir</span> Menu RKA sudah tampil di aplikasi, tetapi belum bisa dipakai. Langkah di bawah adalah rencana alurnya dan bisa berubah.</p>
+
+  <div class="singkat">
+      <figure>
+        <video class="video-singkat" controls playsinline preload="none" width="720" height="1280" poster="video-rka.jpg" aria-label="Video singkat RKA di SIPD">
+          <source src="video-rka.mp4" type="video/mp4">
+          Browser Anda tidak bisa memutar video ini. <a href="video-rka.mp4">Unduh videonya</a>.
+        </video>
+        <figcaption>
+          <h3>RKA di SIPD, 1 menit</h3>
+          <p>Susun RKA di Excel, cek harga satuan, perbaiki yang ditandai, lalu input ke SIPD.</p>
+          <p class="syarat">Tampilan di video masih ilustrasi. Sementara ini, isi RKA di SIPD seperti biasa.</p>
+        </figcaption>
+      </figure>
+  </div>
+
+  <div class="rute">
+    <div class="rute-garis" aria-hidden="true"></div>
+    <ol class="langkah">
+
+      <li class="muncul">
+        <h3>Buka menu RKA</h3>
+        <p>Login di <code>sipd-ri.kemendagri.go.id</code>, klik logo Agen Hataf, lalu klik ikon paling atas. Tiga pilihannya masih bertanda <strong>COMING SOON</strong>.</p>
+        <figure>
+          <img src="rka-1.webp" alt="Menu RKA dengan tiga pilihan bertanda coming soon" loading="lazy" onerror="fotoKosong(this)">
+          <figcaption>Menu RKA: RKA Excel, Input RKA, dan Cek Harga Satuan.</figcaption>
+        </figure>
+      </li>
+
+      <li class="muncul">
+        <h3>RKA Excel</h3>
+        <p>Uraian, volume, dan harga satuan disusun di Excel. Jumlahnya dihitung otomatis.</p>
+      </li>
+
+      <li class="muncul">
+        <h3>Cek Harga Satuan</h3>
+        <p>Setiap harga dibandingkan dengan standar harga. Harga yang melebihi batas ditandai supaya Anda perbaiki dulu.</p>
+      </li>
+
+      <li class="muncul">
+        <h3>Input RKA</h3>
+        <p>Agen mengisi rinciannya ke SIPD baris demi baris. Anda memeriksa hasilnya sebelum melanjutkan.</p>
+      </li>
+
+    </ol>
+  </div>
+
+  <div class="lanjut-tab">
+    <p>Yang sudah bisa dipakai sekarang:</p>
+    <a class="tombol sekunder" href="#rup">Isi RUP</a>
+    <a class="tombol sekunder" href="#rak">Isi RAK</a>
     <a class="tombol sekunder" href="#nontender">Pencatatan Non Tender</a>
   </div>
   </div>
@@ -781,13 +851,13 @@
 
   <div class="singkat">
       <figure>
-        <video class="video-singkat" controls playsinline preload="none" width="720" height="1280" poster="video-rup.jpg" aria-label="Video singkat RUP di SiRUP">
-          <source src="video-rup.mp4" type="video/mp4">
-          Browser Anda tidak bisa memutar video ini. <a href="video-rup.mp4">Unduh videonya</a>.
+        <video class="video-singkat" controls playsinline preload="none" width="720" height="1280" poster="video-rup.jpg?v=2" aria-label="Video singkat RUP di SiRUP">
+          <source src="video-rup.mp4?v=2" type="video/mp4">
+          Browser Anda tidak bisa memutar video ini. <a href="video-rup.mp4?v=2">Unduh videonya</a>.
         </video>
         <figcaption>
           <h3>RUP di SiRUP, 1 menit</h3>
-          <p>Buka menu RUP, scan paket, cocokkan nama, input rincian, lalu unduh PDF.</p>
+          <p>Klik ikon SiRUP, scan paket, cocokkan nama, input rincian, lalu unduh PDF.</p>
           <p class="syarat">Belum memasang ekstensi atau belum login agen? Buka dulu tab <a href="#pasang">Pasang Ekstensi</a>.</p>
         </figcaption>
       </figure>
@@ -799,7 +869,7 @@
 
       <li class="muncul">
         <h3>Buka halaman Paket Penyedia</h3>
-        <p>Di SiRUP, buka daftar <strong>Paket Penyedia</strong> dan pilih tahun anggarannya. Tombol agen terkunci sampai halaman ini terbuka. Pilihan sub kegiatan mengikuti tahun yang aktif di SiRUP.</p>
+        <p>Di SiRUP, buka daftar <strong>Paket Penyedia</strong> dan pilih tahun anggarannya. Klik logo, lalu klik ikon <strong>SiRUP</strong> untuk membuka menunya. Tombol agen terkunci sampai halaman ini terbuka. Pilihan sub kegiatan mengikuti tahun yang aktif di SiRUP.</p>
       </li>
 
       <li class="muncul">
@@ -888,15 +958,124 @@
   </div>
   </div>
 
+  <div class="panel-tutorial" id="panel-rak">
+  <h2 class="bagian" id="rak">RAK di SIPD: jadwal dulu, lalu isi otomatis</h2>
+  <p class="pengantar">Dua bagian: buat jadwal dari PDF RKA, lalu agen mengisi RAK 12 bulan di SIPD Penatausahaan.</p>
+
+  <div class="singkat">
+      <figure>
+        <video class="video-singkat" controls playsinline preload="none" width="720" height="1280" poster="video-rak.jpg" aria-label="Video singkat RAK di SIPD">
+          <source src="video-rak.mp4" type="video/mp4">
+          Browser Anda tidak bisa memutar video ini. <a href="video-rak.mp4">Unduh videonya</a>.
+        </video>
+        <figcaption>
+          <h3>RAK di SIPD, 1 menit</h3>
+          <p>Unggah PDF RKA, isi target tiap bulan, RAK terisi sendiri, lalu input ke SIPD.</p>
+          <p class="syarat">Belum memasang ekstensi atau belum login agen? Buka dulu tab <a href="#pasang">Pasang Ekstensi</a>.</p>
+        </figcaption>
+      </figure>
+  </div>
+
+  <div class="rute">
+    <div class="rute-garis" aria-hidden="true"></div>
+    <ol class="langkah">
+
+      <li class="muncul">
+        <h3>Buka menu RAK</h3>
+        <p>Klik logo, lalu klik ikon <strong>SIPD</strong> (ikon ketiga). <strong>Jadwal Kegiatan</strong> bisa dibuka di SiRUP, LPSE, SIPD, atau langsung di spreadsheet. <strong>Input RAK</strong> berjalan di SIPD Penatausahaan.</p>
+        <figure>
+          <img src="rak-1.webp" alt="Menu RAK dengan pilihan Jadwal Kegiatan dan Input RAK" loading="lazy" onerror="fotoKosong(this)">
+          <figcaption>Menu RAK: Jadwal Kegiatan dan Input RAK.</figcaption>
+        </figure>
+      </li>
+
+      <li class="muncul">
+        <h3>Jadwal Kegiatan: pilih PDF RKA</h3>
+        <p>Klik <strong>1 · Pilih PDF RKA &amp; periksa</strong>. Pakai PDF RKA Belanja yang diunduh dari SIPD, bukan hasil scan. Sub kegiatan dan tahun mengikuti isi PDF, dan jumlah tiap rekening dicocokkan dengan dokumennya.</p>
+        <figure>
+          <img src="rak-2.webp" alt="Jendela Jadwal Kegiatan setelah PDF RKA diperiksa" loading="lazy" onerror="fotoKosong(this)">
+          <figcaption>Rekening yang cocok bertanda ✔. Angka di foto hanya contoh.</figcaption>
+        </figure>
+      </li>
+
+      <li class="muncul">
+        <h3>Simpan &amp; buat jadwal</h3>
+        <p>Klik <strong>2 · Simpan &amp; buat jadwal</strong>. RKA tersimpan di tab <strong>01 RKA</strong>, lalu tab <strong>02 JADWAL</strong> dan <strong>03 RAK</strong> terbentuk. Jangan tutup halaman selama proses.</p>
+        <p>RKA berubah? Ulangi dengan PDF baru di tahun yang sama. Isian bulanan yang pekerjaannya masih ada dikembalikan otomatis.</p>
+        <figure>
+          <img src="rak-3.webp" alt="Jendela Jadwal Kegiatan setelah jadwal terbentuk" loading="lazy" onerror="fotoKosong(this)">
+          <figcaption>Klik Buka tab 02 JADWAL untuk mulai mengisi.</figcaption>
+        </figure>
+      </li>
+
+      <li class="muncul">
+        <h3>Isi target tiap bulan di 02 JADWAL</h3>
+        <ul>
+          <li><strong>Belanja operasi:</strong> isi baris <strong>Rencana Penggunaan Dana</strong> dalam rupiah. Target fisik dan keuangannya dihitung sendiri.</li>
+          <li><strong>Belanja modal:</strong> isi baris <strong>Isian Target Fisik</strong> dan <strong>Isian Target Keuangan</strong> dalam persen, setahun 100%. Rupiahnya dihitung sendiri.</li>
+        </ul>
+        <p>Baris lain dikunci supaya rumusnya aman.</p>
+      </li>
+
+      <li class="muncul">
+        <h3>Periksa 03 RAK</h3>
+        <p>Tab <strong>03 RAK</strong> terisi sendiri dari jadwal, jadi tidak perlu diketik. Pastikan rencana setahun tiap rekening sama dengan pagunya. Jika belum sama, perbaiki di <strong>02 JADWAL</strong>.</p>
+      </li>
+
+      <li class="muncul">
+        <h3>Input RAK ke SIPD</h3>
+        <p>Login SIPD Penatausahaan di tahun anggaran yang sama. Klik logo, ikon <strong>SIPD</strong>, <strong>Input RAK</strong>, pilih sub kegiatan, lalu klik <strong>Jalankan pengisian RAK</strong>.</p>
+        <ul>
+          <li>Agen mencari sub kegiatannya dan mencocokkan pagu tiap rekening. Jika pagu atau tahunnya berbeda, agen berhenti dan SIPD tidak diubah.</li>
+          <li>Jika cocok, agen mengisi 12 bulan tiap rekening lalu menyimpannya. <strong>RAK lama di SIPD diganti</strong>, dan nilai lamanya dicatat di <strong>LOG RAK</strong>.</li>
+        </ul>
+        <figure>
+          <img src="rak-4.webp" alt="Jendela Input RAK sedang mengisi rekening kedua dari tiga" loading="lazy" onerror="fotoKosong(this)">
+          <figcaption>Kemajuan pengisian terlihat per rekening. Klik Hentikan untuk berhenti.</figcaption>
+        </figure>
+      </li>
+
+      <li class="muncul">
+        <h3>Periksa hasilnya di SIPD</h3>
+        <p>Setelah tertulis <strong>Selesai</strong>, bandingkan RAK di SIPD dengan tab <strong>03 RAK</strong>. Rekening yang dilewati disebut di catatan beserta alasannya. Untuk pemakaian pertama, coba satu sub kegiatan dulu.</p>
+      </li>
+
+    </ol>
+  </div>
+
+  <div class="sasaran">
+    <div class="sasaran-ikon" aria-hidden="true">
+      <!-- gawang sasaran; titik masuk bola di (66,46) -->
+      <svg class="gawang" viewBox="0 0 132 84">
+        <ellipse cx="66" cy="81" rx="62" ry="3" fill="#000" opacity=".16"/>
+        <g class="sinar"><ellipse class="denyut" cx="66" cy="46" rx="40" ry="26" fill="#f5c400" opacity=".4"/></g>
+        <g class="jaring">
+          <path d="M14 10 L28 22 L104 22 L118 10 Z M28 22 L28 76 M104 22 L104 76" fill="rgba(255,255,255,.35)" stroke="#9aa79d" stroke-width="1"/>
+          <path d="M28 22 H104 V76 H28 Z" fill="rgba(240,245,240,.6)"/>
+          <path d="M37.5 22V76M47 22V76M56.5 22V76M66 22V76M75.5 22V76M85 22V76M94.5 22V76M28 31H104M28 40H104M28 49H104M28 58H104M28 67H104" stroke="#9aa79d" stroke-width="1"/>
+          <path d="M14 10 L28 22 M118 10 L104 22 M14 10 L28 76 M118 10 L104 76" stroke="#9aa79d" stroke-width="1"/>
+        </g>
+        <svg class="bola-gawang" x="57" y="37" width="18" height="18" viewBox="0 0 64 64"><use href="#bola"/></svg>
+        <!-- tiang & mistar -->
+        <path d="M10 78 V8 H122 V78" fill="none" stroke="#fff" stroke-width="5" stroke-linejoin="round"/>
+        <path d="M10 78 V8 H122 V78" fill="none" stroke="#14181c" stroke-opacity=".25" stroke-width="1"/>
+        <rect x="4" y="77" width="124" height="3" rx="1.5" fill="#fff" opacity=".9"/>
+      </svg>
+      <span class="ledak"></span>
+    </div>
+    <div class="sasaran-teks"><span class="teks-awal">Tujuan akhir: RAK 12 bulan terisi</span><span class="teks-akhir">GOOOL! RAK 12 bulan terisi!</span></div>
+  </div>
+  </div>
+
   <div class="panel-tutorial" id="panel-nontender">
   <h2 class="bagian" id="nontender">Non Tender di LPSE: buat paket &amp; isi realisasi</h2>
   <p class="pengantar">Urutannya: Upload RKA, Proses Buat Paket, Catat ke Sheet, lengkapi sheet, lalu Isi Realisasi.</p>
 
   <div class="singkat">
       <figure>
-        <video class="video-singkat" controls playsinline preload="none" width="720" height="1280" poster="video-non-tender.jpg" aria-label="Video singkat Non Tender di LPSE">
-          <source src="video-non-tender.mp4" type="video/mp4">
-          Browser Anda tidak bisa memutar video ini. <a href="video-non-tender.mp4">Unduh videonya</a>.
+        <video class="video-singkat" controls playsinline preload="none" width="720" height="1280" poster="video-non-tender.jpg?v=2" aria-label="Video singkat Non Tender di LPSE">
+          <source src="video-non-tender.mp4?v=2" type="video/mp4">
+          Browser Anda tidak bisa memutar video ini. <a href="video-non-tender.mp4?v=2">Unduh videonya</a>.
         </video>
         <figcaption>
           <h3>Non Tender di LPSE, 1 menit</h3>
@@ -912,9 +1091,9 @@
 
       <li class="muncul">
         <h3>Buka Buat Paket Non Tender</h3>
-        <p>Klik logo, pilih <strong>Pencatatan Non Tender</strong>, lalu <strong>Buat Paket Non Tender</strong>.</p>
+        <p>Klik logo, klik ikon merah <strong>Pencatatan Non Tender</strong>, lalu pilih <strong>Buat Paket Non Tender</strong>.</p>
         <figure>
-          <img src="menu-non-tender.webp?v=4" alt="Menu Pencatatan Non Tender dengan dua pilihan isian" loading="lazy" onerror="fotoKosong(this)">
+          <img src="menu-non-tender.webp?v=5" alt="Menu Pencatatan Non Tender dengan dua pilihan isian" loading="lazy" onerror="fotoKosong(this)">
           <figcaption>Menu Pencatatan Non Tender.</figcaption>
         </figure>
       </li>
@@ -982,7 +1161,7 @@
 
       <li class="muncul">
         <h3>Isi Realisasi: muat data dari sheet</h3>
-        <p>Klik logo, pilih <strong>Pencatatan Non Tender</strong>, lalu <strong>Isi Realisasi Non Tender</strong>. Klik <strong>Muat Data Sheet</strong> dan, bila perlu, <strong>Cocokkan Kode Paket</strong>.</p>
+        <p>Klik logo, klik ikon merah <strong>Pencatatan Non Tender</strong>, lalu pilih <strong>Isi Realisasi Non Tender</strong>. Klik <strong>Muat Data Sheet</strong> dan, bila perlu, <strong>Cocokkan Kode Paket</strong>.</p>
         <p>Tandai baris yang akan diproses sebagai <strong>SIAP</strong>, di sheet atau lewat tombol <strong>Tandai SIAP</strong> di panel.</p>
       </li>
 
@@ -1054,9 +1233,9 @@
   <p class="pengantar">Klik pertanyaan untuk membuka jawabannya.</p>
 
   <details>
-    <summary>Logo agen tidak muncul di LPSE atau SiRUP</summary>
+    <summary>Logo agen tidak muncul di LPSE, SiRUP, atau SIPD</summary>
     <ul>
-      <li>Pastikan alamatnya <code>spse.inaproc.id</code> atau <code>sirup.inaproc.id</code> dan Anda sudah login.</li>
+      <li>Pastikan alamatnya <code>spse.inaproc.id</code>, <code>sirup.inaproc.id</code>, atau <code>sipd.kemendagri.go.id</code> dan Anda sudah login.</li>
       <li>Muat ulang halamannya dengan <kbd>F5</kbd>.</li>
       <li>Cek di <code>chrome://extensions</code> bahwa saklar Agen Pencatatan Non Tender menyala.</li>
     </ul>
@@ -1078,6 +1257,14 @@
     <p>Baca kolom <strong>KETERANGAN AGEN</strong> di tab 04 RUP. Lengkapi kolom yang disebut, ubah <strong>STATUS ISIAN</strong> menjadi <strong>SIAP</strong>, lalu klik <strong>1 · Periksa isi sheet</strong> lagi.</p>
   </details>
   <details>
+    <summary>Input RAK berhenti karena pagu atau tahun tidak sama</summary>
+    <p>SIPD belum diubah. Pastikan SIPD dibuka di tahun yang sama dengan tab <strong>03 RAK</strong>. Jika pagunya berbeda, unggah PDF RKA terbaru lewat <strong>Jadwal Kegiatan</strong>, lengkapi <strong>02 JADWAL</strong>, lalu jalankan lagi (<a href="#rak">tab Isi RAK</a>).</p>
+  </details>
+  <details>
+    <summary>Input RAK: tampilan SIPD belum dikenali</summary>
+    <p>Klik <strong>Salin info halaman</strong> di jendela Input RAK, lalu kirim ke pembuat agen. Isinya susunan halaman dan data belanja, tanpa kata sandi.</p>
+  </details>
+  <details>
     <summary>Panel agen muncul dobel</summary>
     <p>Skrip Tampermonkey versi lama masih aktif. Matikan skrip itu (langkah pemasangan nomor 9), lalu muat ulang halaman LPSE.</p>
   </details>
@@ -1091,7 +1278,7 @@
   </details>
   <details>
     <summary>Cara memperbarui ke versi baru</summary>
-    <p>Perbaikan kecil masuk sendiri; cukup tekan <kbd>F5</kbd> di LPSE atau SiRUP. Jika halaman ini menawarkan versi ZIP baru, unduh, ekstrak menimpa folder yang sama, lalu klik <strong>↻ Reload</strong> pada kartu ekstensi. Jangan klik Remove.</p>
+    <p>Perbaikan kecil masuk sendiri; cukup tekan <kbd>F5</kbd> di LPSE, SiRUP, atau SIPD. Jika halaman ini menawarkan versi ZIP baru, unduh, ekstrak menimpa folder yang sama, lalu klik <strong>↻ Reload</strong> pada kartu ekstensi. Jangan klik Remove.</p>
   </details>
   </div>
   </div><!-- /tutorial -->
@@ -1902,7 +2089,7 @@
     }
   })();
 
-  // ===== Tab: Pasang Ekstensi | Isi RUP | Pencatatan Non Tender | Ketentuan Lain =====
+  // ===== Tab: Pasang Ekstensi | Isi RKA | Isi RUP | Isi RAK | Pencatatan Non Tender | Ketentuan Lain =====
   // Tanpa JavaScript semua tutorial tetap tampil berurutan.
   (function(){
     var bilah = document.getElementById('tab-tutorial');
