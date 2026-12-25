@@ -22,6 +22,7 @@
     pakai-3..8.jpeg       foto tahapan Non Tender
     login-agen, menu-non-tender, rup-1..4 (.webp)  tampilan agen
     pamflet-rup.webp / .pdf
+    video-rup, video-non-tender (.mp4 & .jpg)  video singkat 1 menit
     hasil.jpeg
   Suara (nama bisa diubah di bagian SUARA pada script di bawah):
     backsound.mp3       musik latar (diputar berulang)
@@ -438,6 +439,14 @@
   .tombol-tonton .bulat svg{width:14px;height:14px;fill:var(--emas);margin-left:2px}
   .siaran{margin:34px 0 8px}
   .siaran .sub{margin:0 0 14px;color:var(--lembut)}
+  .singkat{display:grid;grid-template-columns:repeat(2,minmax(0,320px));justify-content:center;gap:28px;margin-top:30px}
+  .singkat figure{margin:0}
+  .singkat video{display:block;width:100%;height:auto;aspect-ratio:9/16;border-radius:16px;border:3px solid var(--navy);background:#05080a;
+    box-shadow:0 18px 40px rgba(17,21,24,.28)}
+  .singkat video:focus-visible{outline:4px solid var(--emas);outline-offset:3px}
+  .singkat h3{margin:16px 0 4px;font-family:var(--papan);font-weight:400;font-size:28px;line-height:1.1;letter-spacing:.02em}
+  .singkat p{margin:0;color:var(--lembut)}
+  @media (max-width:560px){.singkat{grid-template-columns:minmax(0,340px)}}
   .layar{position:relative;border-radius:16px;overflow:hidden;background:#05080a;aspect-ratio:16/9;
     box-shadow:0 18px 40px rgba(17,21,24,.28);border:3px solid var(--navy)}
   .layar [hidden]{display:none !important}
@@ -597,6 +606,28 @@
         </span>
         <img class="maskot-video" src="hataf.png" alt="">
       </button>
+    </div>
+    <div class="singkat">
+      <figure>
+        <video class="video-singkat" controls playsinline preload="none" width="720" height="1280" poster="video-rup.jpg" aria-label="Video singkat RUP di SiRUP">
+          <source src="video-rup.mp4" type="video/mp4">
+          Browser Anda tidak bisa memutar video ini. <a href="video-rup.mp4">Unduh videonya</a>.
+        </video>
+        <figcaption>
+          <h3>RUP di SiRUP, 1 menit</h3>
+          <p>Buka menu RUP, scan paket, cocokkan nama, input rincian, lalu unduh PDF. Langkah tertulisnya di <a href="#rup">bagian RUP</a>.</p>
+        </figcaption>
+      </figure>
+      <figure>
+        <video class="video-singkat" controls playsinline preload="none" width="720" height="1280" poster="video-non-tender.jpg" aria-label="Video singkat Non Tender di LPSE">
+          <source src="video-non-tender.mp4" type="video/mp4">
+          Browser Anda tidak bisa memutar video ini. <a href="video-non-tender.mp4">Unduh videonya</a>.
+        </video>
+        <figcaption>
+          <h3>Non Tender di LPSE, 1 menit</h3>
+          <p>Unggah RKA, buat paket, catat ke sheet, lengkapi data, lalu isi realisasi. Langkah tertulisnya di <a href="#nontender">bagian Non Tender</a>.</p>
+        </figcaption>
+      </figure>
     </div>
   </section>
 
@@ -1643,6 +1674,20 @@
     videoTutor.addEventListener('pause', lanjutMusik);
     videoTutor.addEventListener('ended', lanjutMusik);
   }
+  // Video singkat: musik latar ikut dijeda, dan hanya satu video yang berputar
+  var semuaVideo = [].slice.call(document.querySelectorAll('#siaran video'));
+  semuaVideo.forEach(function(v){
+    v.addEventListener('play', function(){
+      semuaVideo.forEach(function(w){ if (w !== v) w.pause(); });
+      if (bgm) bgm.pause(); if (jetSuara) jetSuara.pause();
+    });
+    if (v !== videoTutor) v.addEventListener('pause', function(){
+      setTimeout(function(){
+        if (semuaVideo.some(function(w){ return !w.paused; }) || !suaraAktif) return;
+        [bgm, jetSuara].forEach(function(a){ if (a){ var p = a.play(); if (p && p.catch) p.catch(function(){}); } });
+      }, 0);
+    });
+  });
 
   tombolSuara.addEventListener('click', function(){
     if (suaraAktif){ matikanSuara(); simpanSuara(true); }
