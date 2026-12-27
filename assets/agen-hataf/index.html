@@ -592,11 +592,12 @@
     <span class="stempel" aria-hidden="true">RESMI</span>
     <div>
       <h2 id="judul-unduh">Unduh ekstensi</h2>
+      <p style="margin-bottom:8px"><strong>Versi terbaru: <span id="versi-zip">2.2</span></strong></p>
       <p>Satu file ZIP kecil, cukup dipasang sekali. Windows memberi tahu saat pekerjaan agen selesai, dan logo diberi tanda <strong>*</strong> merah saat ada pembaruan.</p>
       <p style="margin-top:8px"><strong>Diarahkan ke sini untuk update?</strong> Unduh ZIP, ekstrak <strong>menimpa folder lama</strong>, klik <strong>↻ Reload</strong> di <code style="white-space:nowrap">chrome://extensions</code>, lalu tekan <kbd>F5</kbd> di situsnya. Panduannya di <a href="#timpa">langkah 7</a>.</p>
     </div>
     <div class="aksi">
-      <a class="tombol" href="agen-hataf-v2.2.zip" download="agen-hataf.zip">
+      <a class="tombol" id="unduh-zip" href="agen-hataf-v2.2.zip" download>
         <svg viewBox="0 0 64 64" aria-hidden="true"><use href="#bola"/></svg>Unduh ZIP
       </a>
     </div>
@@ -652,7 +653,7 @@
 
       <li class="muncul">
         <h3>Unduh file ZIP</h3>
-        <p>Klik <strong>Unduh ZIP</strong> di atas. File <code>agen-hataf.zip</code> tersimpan di folder <em>Downloads</em>.</p>
+        <p>Klik <strong>Unduh ZIP</strong> di atas. File ZIP-nya tersimpan di folder <em>Downloads</em>.</p>
       </li>
 
       <li class="muncul">
@@ -2200,5 +2201,12 @@
 <!-- LOG KENDATI: login Google + catat kegiatan pengguna -->
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
 <script src="../kendati-auth.js?v=6" data-required="true" data-logo="../icon-menu.png"></script>
+<script>
+/* Nomor versi & ZIP di kotak unduhan mengikuti versi.json, acuan yang sama dengan ekstensi. Gagal dibaca = tulisan di atas tetap dipakai. */
+fetch('versi.json', { cache: 'no-store' }).then(function (r) { return r.json(); }).then(function (j) {
+  if (!/^\d+(\.\d+){1,2}$/.test(j.versi) || !/^[\w.-]+\.zip$/.test(j.zip)) return;
+  document.getElementById('versi-zip').textContent = j.versi; document.getElementById('unduh-zip').setAttribute('href', j.zip);
+}).catch(function () {});
+</script>
 </body>
 </html>
