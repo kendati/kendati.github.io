@@ -206,16 +206,24 @@
   .pengantar{margin:0 0 22px;color:var(--lembut)}
 
   /* ===== TAB TUTORIAL ===== */
-  .tab-tutorial{position:sticky;top:10px;z-index:20;display:grid;grid-template-columns:repeat(6,1fr);gap:6px;margin:34px 0 0;padding:6px;
+  .tab-tutorial{position:sticky;top:10px;z-index:20;display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin:34px 0 0;padding:6px;
     border-radius:16px;background:var(--navy);box-shadow:0 10px 24px rgba(17,21,24,.28)}
   .tab-tutorial[hidden]{display:none}
+  .rak-buku{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:34px 30px}
+  .rak-buku>li{display:grid;grid-template-columns:minmax(0,170px) minmax(0,1fr);gap:20px;align-items:center}
+  .rak-buku img{display:block;width:100%;height:auto;border-radius:3px 8px 8px 3px;box-shadow:0 10px 24px rgba(0,0,0,.2)}
+  .rak-buku h3{margin:0 0 6px;font-family:var(--papan);font-weight:400;font-size:27px;line-height:1.1;letter-spacing:.02em}
+  .rak-buku p{margin:0 0 8px}.rak-buku .ukuran{color:var(--lembut);font-size:15px;margin-bottom:14px}
+  .buku-aksi{display:flex;flex-wrap:wrap;gap:8px}.buku-aksi .tombol{padding:11px 18px}
+  @media (max-width:900px){.rak-buku{grid-template-columns:minmax(0,1fr)}}
+  @media (max-width:560px){.rak-buku>li{grid-template-columns:minmax(0,110px) minmax(0,1fr);gap:16px}}
   .tab-tutorial button{min-height:52px;padding:8px 6px;border:0;border-radius:11px;background:transparent;color:#fff;cursor:pointer;
     font-family:var(--papan);font-size:23px;line-height:1.05;letter-spacing:.03em;transition:background .2s,color .2s}
   .tab-tutorial button:hover{background:rgba(255,255,255,.12)}
   .tab-tutorial button[aria-selected="true"]{background:var(--emas);color:#1d1700}
   .tab-tutorial:not([hidden]) ~ .panel-tutorial h2.bagian{margin-top:28px}
   .panel-tutorial [id]{scroll-margin-top:108px}
-  @media (max-width:560px){.tab-tutorial{grid-template-columns:repeat(3,1fr);gap:3px;padding:5px}.tab-tutorial button{min-height:44px;font-size:17px;padding:5px 3px}.panel-tutorial [id]{scroll-margin-top:126px}}
+  @media (max-width:560px){.tab-tutorial{grid-template-columns:repeat(4,1fr);gap:3px;padding:5px}.tab-tutorial button{min-height:44px;font-size:17px;padding:5px 3px}.panel-tutorial [id]{scroll-margin-top:126px}}
   .segera{display:inline-block;padding:2px 10px;border-radius:9px;background:var(--emas);color:#1d1700;font-weight:800;font-size:14px}
 
   /* ===== JALUR BOLA ===== */
@@ -610,6 +618,7 @@
     <button type="button" role="tab" id="tab-rup" aria-controls="panel-rup" data-tab="rup">Isi RUP</button>
     <button type="button" role="tab" id="tab-rak" aria-controls="panel-rak" data-tab="rak">Isi RAK</button>
     <button type="button" role="tab" id="tab-nontender" aria-controls="panel-nontender" data-tab="nontender">Pencatatan Non Tender</button>
+    <button type="button" role="tab" id="tab-buku" aria-controls="panel-buku" data-tab="buku">Buku Panduan</button>
     <button type="button" role="tab" id="tab-ketentuan" aria-controls="panel-ketentuan" data-tab="ketentuan">Ketentuan Lain</button>
   </div>
 
@@ -1204,6 +1213,49 @@
     </div>
     <div class="sasaran-teks"><span class="teks-awal">Tujuan akhir: paket tercatat, realisasi lengkap</span><span class="teks-akhir">GOOOL! Paket tercatat, realisasi lengkap!</span></div>
   </div>
+  </div>
+
+  <div class="panel-tutorial" id="panel-buku">
+  <h2 class="bagian" id="buku">Buku panduan PDF</h2>
+  <p class="pengantar">Satu buku untuk satu pekerjaan. Isinya dari pasang ekstensi dan login sampai pekerjaannya selesai, siap dicetak atau dibagikan.</p>
+  <ul class="rak-buku">
+    <li>
+      <a class="buku-sampul" href="buku-rka.pdf" target="_blank" rel="noopener" aria-label="Baca buku panduan Isi RKA di SIPD"><img src="buku-rka.webp" width="496" height="702" alt="" loading="lazy"></a>
+      <div>
+        <h3>Isi RKA di SIPD</h3>
+        <p>Rencana alur dari Excel sampai terinput. <span class="segera">Segera hadir</span> Menunya belum bisa dipakai.</p>
+        <p class="ukuran">PDF A4, 6 halaman, 1,2 MB</p>
+        <div class="buku-aksi"><a class="tombol" href="buku-rka.pdf" download="Buku-Panduan-Agen-Hataf-RKA.pdf">Unduh PDF</a><a class="tombol sekunder" href="buku-rka.pdf" target="_blank" rel="noopener">Baca</a></div>
+      </div>
+    </li>
+    <li>
+      <a class="buku-sampul" href="buku-rup.pdf" target="_blank" rel="noopener" aria-label="Baca buku panduan Isi RUP di SiRUP"><img src="buku-rup.webp" width="496" height="702" alt="" loading="lazy"></a>
+      <div>
+        <h3>Isi RUP di SiRUP</h3>
+        <p>Scan paket, cocokkan nama, input rincian, lalu unduh PDF.</p>
+        <p class="ukuran">PDF A4, 8 halaman, 1,5 MB</p>
+        <div class="buku-aksi"><a class="tombol" href="buku-rup.pdf" download="Buku-Panduan-Agen-Hataf-RUP.pdf">Unduh PDF</a><a class="tombol sekunder" href="buku-rup.pdf" target="_blank" rel="noopener">Baca</a></div>
+      </div>
+    </li>
+    <li>
+      <a class="buku-sampul" href="buku-rak.pdf" target="_blank" rel="noopener" aria-label="Baca buku panduan Isi RAK di SIPD"><img src="buku-rak.webp" width="496" height="702" alt="" loading="lazy"></a>
+      <div>
+        <h3>Isi RAK di SIPD</h3>
+        <p>Buat jadwal dari PDF RKA, lalu isi RAK 12 bulan.</p>
+        <p class="ukuran">PDF A4, 8 halaman, 1,6 MB</p>
+        <div class="buku-aksi"><a class="tombol" href="buku-rak.pdf" download="Buku-Panduan-Agen-Hataf-RAK.pdf">Unduh PDF</a><a class="tombol sekunder" href="buku-rak.pdf" target="_blank" rel="noopener">Baca</a></div>
+      </div>
+    </li>
+    <li>
+      <a class="buku-sampul" href="buku-non-tender.pdf" target="_blank" rel="noopener" aria-label="Baca buku panduan Pencatatan Non Tender di LPSE"><img src="buku-non-tender.webp" width="496" height="702" alt="" loading="lazy"></a>
+      <div>
+        <h3>Pencatatan Non Tender di LPSE</h3>
+        <p>Buat paket, catat ke sheet, lalu isi realisasi.</p>
+        <p class="ukuran">PDF A4, 8 halaman, 1,6 MB</p>
+        <div class="buku-aksi"><a class="tombol" href="buku-non-tender.pdf" download="Buku-Panduan-Agen-Hataf-Non-Tender.pdf">Unduh PDF</a><a class="tombol sekunder" href="buku-non-tender.pdf" target="_blank" rel="noopener">Baca</a></div>
+      </div>
+    </li>
+  </ul>
   </div>
 
   <div class="panel-tutorial" id="panel-ketentuan">
