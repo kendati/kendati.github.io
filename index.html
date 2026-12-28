@@ -994,7 +994,7 @@
 
  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
  <!-- Login Google (wajib sebelum masuk KENDATI) -->
- <script src="assets/kendati-auth.js?v=7" data-required="true"></script>
+ <script src="assets/kendati-auth.js?v=8" data-required="true"></script>
 
  <script>
 
@@ -1422,13 +1422,20 @@
 
   backBtn.addEventListener("click", goHome);
 
-  // Ingat menu terakhir di alamat (#simbg / #ppbl / #dll), supaya setelah dimuat ulang
+  // Ingat menu terakhir di alamat (#simbg / #ppbl, Store: /store), supaya setelah dimuat ulang
   // (mis. ganti mode Web/Mobile di aplikasi) tetap di menu yang sama, tidak kembali ke dashboard.
   function rememberPage(id){
-    try { history.replaceState(null, "", location.pathname + location.search + (id ? "#" + id : "")); } catch(e){}
+    const dasar = /^\/store\/?$/.test(location.pathname) ? "/" : location.pathname;
+    const alamat = id === "dll" ? "/store" + location.search : dasar + location.search + (id ? "#" + id : "");
+    try { history.replaceState(null, "", alamat); } catch(e){}
   }
   (function restoreLastPage(){
-    const id = decodeURIComponent((location.hash || "").slice(1));
+    let id = decodeURIComponent((location.hash || "").slice(1));
+    try {   // kembali ke Store setelah login Google
+      if (!id && sessionStorage.getItem("kendatiKeStore")) id = "store";
+      sessionStorage.removeItem("kendatiKeStore");
+    } catch(e){}
+    if (id === "store") id = "dll";
     if (id && segments.some(s => s.id === id)) setTimeout(() => openSegment(id), 0);
   })();
 

@@ -141,7 +141,9 @@
       msg("Versi aplikasi ini belum mendukung login. Perbarui dulu, lalu buka lagi.");
       if (btn) btn.disabled = false;
     } else {
-      var back = location.origin + location.pathname;
+      var keStore = /^\/store\/?$/.test(location.pathname);   // alamat balik login tetap "/", lalu index.html membuka Store lagi
+      try { if (keStore) sessionStorage.setItem("kendatiKeStore", "1"); } catch (e) {}
+      var back = location.origin + (keStore ? "/" : location.pathname);
       sb.auth.signInWithOAuth({ provider: "google", options: { redirectTo: back } })
         .then(function (r) { if (r.error) throw r.error; })
         .catch(function (e) { msg("Login gagal: " + (e && e.message || e)); if (btn) btn.disabled = false; });
@@ -208,9 +210,10 @@
   var logToken = "", logQueue = [], loginPending = false, lastLogKey = "", lastLogAt = 0;
   var PLATFORM = IN_APP ? (/android/i.test(navigator.userAgent) ? "android" : "ios") : "web";
   var FILE_RE = /(\.(apk|ipa|zip|rar|7z|crx|xpi|exe|msi|pdf|xlsx?|docx?|pptx?|csv|kml|kmz|gpx|geojson|mp4|mp3)([?#]|$))|\/releases\/download\//i;
-  var MENU_NAMES = { simbg: "SIMBG Gresik", ppbl: "Penataan Bangunan Gedung", dll: "Store" };
+  var MENU_NAMES = { simbg: "SIMBG Gresik", ppbl: "Penataan Bangunan Gedung", dll: "Store", store: "Store" };
   function menuNow() {
     var h = (location.hash || "").replace("#", "");
+    if (!h && /^\/store\/?$/.test(location.pathname)) h = "store";
     return MENU_NAMES[h] || document.title || location.pathname;
   }
   function sendLog(row) {
