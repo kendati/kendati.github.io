@@ -396,13 +396,14 @@
 
 <main class="lebar">
 
-  <section class="unduh" aria-labelledby="judul-unduh">
+  <section class="unduh" id="update" aria-labelledby="judul-unduh">
     <div>
       <h2 id="judul-unduh">Unduh file ZIP ekstensi</h2>
-      <p>File tersimpan di Google Drive. Jika muncul peringatan pemindaian virus, pilih <em>Tetap download</em>.</p>
+      <p><strong>Versi terbaru: <span id="versi-zip">1.7</span></strong></p>
+      <p style="margin-top:6px"><strong>Diarahkan ke sini untuk memperbarui?</strong> Unduh ZIP, lalu ikuti <a href="#timpa">cara memperbarui</a>.</p>
     </div>
     <div class="aksi">
-      <a class="tombol" href="https://drive.google.com/uc?export=download&id=1j-dCiJNlUmmXjPX4FxcG7FjzNYIuVtZu" rel="noopener">
+      <a class="tombol" id="unduh-zip" href="heisenberg/heisenberg-v1.7.zip" download>
         <svg viewBox="0 0 112 60" aria-hidden="true"><use href="#jet"/></svg>Unduh ZIP
       </a>
       
@@ -410,9 +411,22 @@
   </section>
 
   <div class="catatan">
+    <strong>Ada tanda * merah di logo Heisenberg?</strong>
+    Artinya ada pembaruan. Klik logonya, lalu ikuti tombolnya: <em>Muat ulang sekarang</em> tidak perlu mengunduh apa pun, sedangkan <em>Perbarui di Kendati</em> berarti ekstensinya perlu ditimpa. Label <em>BARU</em> pada menu berarti isi menu itu baru diperbarui dan langsung bisa dipakai.
+  </div>
+
+  <div class="catatan">
     <strong>Pakai komputer, bukan HP.</strong>
     Ekstensi manual hanya bisa dipasang di Chrome, Edge, atau Brave versi komputer (Windows, Mac, Linux). Chrome di HP tidak mendukungnya.
   </div>
+
+  <h2 class="bagian" id="timpa">Cara memperbarui ekstensi yang sudah terpasang</h2>
+  <ol style="padding-left:22px">
+    <li>Klik <strong>Unduh ZIP</strong> di atas, lalu ekstrak. Di dalamnya ada folder <code>Heisenberg</code> berisi <code>manifest.json</code>, <code>background.js</code>, dan <code>icon.png</code>.</li>
+    <li>Salin ketiga file itu ke folder Heisenberg lama yang dulu dipilih saat pemasangan, lalu pilih <strong>Replace</strong> (timpa). Lupa letaknya? Buka <span class="salin"><code>chrome://extensions</code><button type="button" data-salin="chrome://extensions">Salin</button></span>, klik <strong>Details</strong> pada Heisenberg, lalu lihat alamat foldernya di <strong>Source</strong>.</li>
+    <li>Di halaman ekstensi, klik <strong>↻ Reload</strong> pada Heisenberg. Mulai versi 1.7, tombol <em>Folder sudah ditimpa, muat ulang</em> di SIMBG melakukan hal yang sama.</li>
+    <li>Tekan <kbd>F5</kbd> di halaman SIMBG. Tanda * hilang kalau pembaruan berhasil.</li>
+  </ol>
 
   <h2 class="bagian" id="chrome">Langkah pemasangan di Chrome, Edge, atau Brave</h2>
   <p class="pengantar">Urutannya sama di ketiga browser. Perbedaannya hanya di alamat halaman ekstensi.</p>
@@ -1318,5 +1332,13 @@
 <!-- LOG KENDATI: login Google + catat kegiatan pengguna -->
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
 <script src="kendati-auth.js?v=6" data-required="true" data-logo="icon-menu.png"></script>
+<script>
+/* Nomor versi & ZIP mengikuti heisenberg/versi.json, acuan yang sama dengan ekstensi. */
+fetch('heisenberg/versi.json', { cache: 'no-store' }).then(function (r) { return r.json(); }).then(function (j) {
+  if (!/^\d+(\.\d+){1,2}$/.test(j.versi) || !/^[\w.-]+\.zip$/.test(j.zip)) return;
+  document.getElementById('versi-zip').textContent = j.versi;
+  document.getElementById('unduh-zip').setAttribute('href', 'heisenberg/' + j.zip);
+}).catch(function () {});
+</script>
 </body>
 </html>
