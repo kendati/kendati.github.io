@@ -900,10 +900,10 @@
 
       <li class="muncul">
         <h3>Cocokkan Nama Paket (RKA)</h3>
-        <p>Paket belanja modal sering masih bernama kode barang, misalnya <em>C.1…</em>. Klik <strong>1. Pilih PDF RKA &amp; cocokkan</strong>, periksa daftar nama barunya, lalu klik <strong>2. Ganti nama di sheet 04 RUP</strong>.</p>
+        <p>Paket belanja modal dan pemeliharaan sering masih bernama kode barang, misalnya <em>C.1…</em>. Semua paket seperti itu dicocokkan. Klik <strong>1. Pilih PDF RKA &amp; cocokkan</strong>, periksa daftar nama barunya, lalu klik <strong>2. Ganti nama di sheet 04 RUP</strong>.</p>
         <p>PDF RKA hanya dibaca untuk mencocokkan nama. Tidak ada dua paket yang diberi nama sama.</p>
         <figure>
-          <img src="rup-3.webp?v=7" alt="Jendela Cocokkan Nama Paket berisi daftar nama baru" loading="lazy" onerror="fotoKosong(this)">
+          <img src="rup-3.webp?v=8" alt="Jendela Cocokkan Nama Paket berisi daftar nama baru" loading="lazy" onerror="fotoKosong(this)">
           <figcaption>Periksa daftarnya dulu, baru ganti namanya.</figcaption>
         </figure>
       </li>
@@ -1043,11 +1043,12 @@
         <h3>Input RAK ke SIPD</h3>
         <p>Login SIPD Penatausahaan di tahun anggaran yang sama. Klik logo, ikon <strong>RAK</strong>, <strong>Input RAK</strong>, pilih sub kegiatan, lalu klik <strong>Jalankan pengisian RAK</strong>.</p>
         <ul>
-          <li>Agen mencari sub kegiatannya dan mencocokkan pagu tiap rekening. Jika pagu atau tahunnya berbeda, agen berhenti dan SIPD tidak diubah.</li>
-          <li>Jika cocok, agen mengisi 12 bulan tiap rekening lalu menyimpannya. <strong>RAK lama di SIPD diganti</strong>, dan nilai lamanya dicatat di <strong>LOG RAK</strong>.</li>
+          <li>Agen mencari sub kegiatannya dan mencocokkan pagu tiap rekening. Jika tahunnya berbeda, agen berhenti dan SIPD tidak diubah.</li>
+          <li>Rekening yang pagunya sama diisi 12 bulan lalu disimpan. Rekening yang berbeda dilewati dan alasannya ditulis di Catatan. <strong>RAK lama di SIPD diganti</strong>, dan nilai lamanya dicatat di <strong>LOG RAK</strong>.</li>
+          <li>Jika SIPD lambat menampilkan hasil simpan, halamannya dimuat ulang sendiri, lalu pengisian dilanjutkan.</li>
         </ul>
         <figure>
-          <img src="rak-4.webp?v=7" alt="Jendela Input RAK sedang mengisi rekening kedua dari tiga" loading="lazy" onerror="fotoKosong(this)">
+          <img src="rak-4.webp?v=8" alt="Jendela Input RAK sedang mengisi rekening kedua dari tiga" loading="lazy" onerror="fotoKosong(this)">
           <figcaption>Kemajuan pengisian terlihat per rekening. Klik Hentikan untuk berhenti.</figcaption>
         </figure>
       </li>
@@ -1316,8 +1317,9 @@
     <p>Baca kolom <strong>KETERANGAN AGEN</strong> di tab 04 RUP. Lengkapi kolom yang disebut, ubah <strong>STATUS ISIAN</strong> menjadi <strong>SIAP</strong>, lalu klik <strong>1. Periksa isi sheet</strong> lagi.</p>
   </details>
   <details>
-    <summary>Input RAK berhenti karena pagu atau tahun tidak sama</summary>
-    <p>SIPD belum diubah. Pastikan SIPD dibuka di tahun yang sama dengan tab <strong>03 RAK</strong>. Jika pagunya berbeda, unggah PDF RKA terbaru lewat <strong>Jadwal Kegiatan</strong>, lengkapi <strong>02 JADWAL</strong>, lalu jalankan lagi (<a href="#rak">tab Isi RAK</a>).</p>
+    <summary>Input RAK berhenti atau melewati rekening</summary>
+    <p><strong>Tahun tidak sama:</strong> login SIPD di tahun yang sama dengan tab <strong>03 RAK</strong>.</p>
+    <p><strong>Rekening dilewati:</strong> baca alasannya di Catatan. Jika pagunya berbeda, unggah PDF RKA terbaru lewat <strong>Jadwal Kegiatan</strong>, lengkapi <strong>02 JADWAL</strong>, lalu jalankan lagi (<a href="#rak">tab Isi RAK</a>).</p>
   </details>
   <details>
     <summary>Input RAK: tampilan SIPD belum dikenali</summary>
