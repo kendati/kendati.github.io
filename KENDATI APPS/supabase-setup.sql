@@ -103,3 +103,8 @@ grant execute on function record_download(text) to anon;
 -- ================== SEMUA LOG DALAM WIB ==================
 -- Diterapkan lewat migrasi "log_waktu_wib": kolom waktu_wib (jam WIB) di log_kendati, download_log, app_feedback;
 -- zona waktu database = Asia/Jakarta, jadi created_at juga tampil +07.
+
+-- ================== JUMLAH UNDUHAN DI KENDATI STORE ==================
+-- Diterapkan lewat migrasi "store_download_counts": RPC public.store_download_counts() -> (app, jumlah).
+-- Dihitung dari log_kendati (tombol unduh di halaman panduan) dan app_downloads; hanya total, tanpa data pengguna.
+-- Kalau judul halaman panduan atau tulisan tombol unduhnya diganti, sesuaikan juga fungsi ini.
